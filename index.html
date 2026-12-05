@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lena ile Almanca</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lena">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f7f3ff">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#f7f3ff;--card:#fff;--ink:#241b3d;--mut:#6d6488;--pri:#6c47d9;--pri2:#ede7ff;--ok:#1d8a5b;--okbg:#e3f6ec;--bad:#c03a4b;--badbg:#fde8eb;--line:#e6dff5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:17px}
+html.big{font-size:20px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+#app{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 92px)}
+h1{font-size:1.45rem;margin:.2em 0 .6em}h2{font-size:1.1rem;margin:1.2em 0 .5em}
+button,input,select{font:inherit;color:inherit}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:max(16px,1rem)}
+.btn{border:0;border-radius:14px;padding:12px 16px;background:var(--pri);color:#fff;font-weight:600;cursor:pointer;min-height:46px}
+.btn.sec{background:var(--pri2);color:var(--pri)}
+.btn.full{width:100%;margin-top:8px}
+.btn:disabled{opacity:.5}
+.ib{border:0;background:var(--pri2);color:var(--pri);border-radius:12px;min-width:44px;min-height:44px;padding:6px 10px;cursor:pointer;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center}.row>.grow{flex:1;min-width:0}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}
+.mut{color:var(--mut);font-size:.88rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:left;cursor:pointer;min-height:96px}
+.tile b{display:block}.tile .e{font-size:1.6rem}
+.bar{height:10px;background:var(--pri2);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 4px calc(env(safe-area-inset-bottom) + 6px);z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mut);font-size:.72rem;padding:4px 0;cursor:pointer}
+nav button span{display:block;font-size:1.4rem}
+nav button.on{color:var(--pri);font-weight:700}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px;margin-bottom:8px;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 14px;cursor:pointer;text-align:left}
+.msg{max-width:88%;padding:11px 13px;border-radius:18px;margin-bottom:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{margin-left:auto;background:var(--pri);color:#fff;border-bottom-right-radius:5px}
+.msg.ai{background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.fix{background:#fff7df;border:1px solid #f0dc9a;border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:.92rem}
+.composer{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 70px);background:var(--bg);padding:8px 0}
+.mic{width:56px;height:56px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:1.5rem;flex:none;cursor:pointer}
+.mic.rec{background:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(192,58,75,.2)}}
+#toast{position:fixed;left:14px;right:14px;top:calc(env(safe-area-inset-top) + 10px);max-width:610px;margin:auto;background:#241b3d;color:#fff;border-radius:14px;padding:12px 14px;z-index:20;display:none}
+.flash{min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:1.6rem;cursor:pointer}
+.avatar{display:block;margin:0 auto;width:200px;height:200px}
+.avatar.sm{width:150px;height:150px}
+.avatar .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.08)}}
+.avatar .head{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-3px)}}
+.avatar .ring{transform-origin:150px 150px;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar .mouth-open{display:none}
+.avatar.speaking .mouth-open{display:block;transform-box:fill-box;transform-origin:center;animation:talk .34s ease-in-out infinite}
+.avatar.speaking .mouth-closed{display:none}
+@keyframes talk{0%,100%{transform:scaleY(.25)}35%{transform:scaleY(1)}65%{transform:scaleY(.55)}}
+.avatar.listening .ring{stroke:#e0526a;animation-duration:3s}
+.avatar.thinking .ring{animation-duration:1.4s}
+.status{text-align:center;min-height:1.4em}
+@media (prefers-reduced-motion:reduce){.avatar *{animation-duration:0s!important}.avatar.speaking .mouth-open{animation:talk .5s infinite!important}}
+</style>
+</head>
+<body>
+<div id="toast" role="status"></div>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+"use strict";
+/* ================= DERS İÇERİĞİ ================= */
+const L=(id,level,icon,title,grammar,words,phrases,role)=>({id,level,icon,title,grammar,words:pairs(words),phrases:pairs(phrases),role});
+function pairs(s){return s.split("|").map(x=>x.split("=").map(y=>y.trim()))}
+const LESSONS=[
+L("a1-1","A1","👋","Selamlaşma",
+"Almancada iki tür hitap vardır: samimi <b>du</b> (sen) ve resmi <b>Sie</b> (siz). Tanımadığınız yetişkinlere Sie deyin.\nBütün isimler büyük harfle yazılır: der Morgen, der Abend.",
+"Hallo=Merhaba|Guten Morgen=Günaydın|Guten Tag=İyi günler|Guten Abend=İyi akşamlar|Gute Nacht=İyi geceler|Tschüss=Hoşça kal|Auf Wiedersehen=Görüşmek üzere|danke=teşekkürler|bitte=lütfen / rica ederim|ja=evet|nein=hayır|Entschuldigung=affedersiniz",
+"Wie geht es Ihnen?=Nasılsınız?|Mir geht es gut.=İyiyim.|Wie geht es dir?=Nasılsın?|Bis bald!=Yakında görüşürüz!|Vielen Dank!=Çok teşekkürler!",
+"Du triffst eine nette Nachbarin im Treppenhaus. Begrüßt euch."),
+L("a1-2","A1","🙋","Kendini tanıtma",
+"<b>sein</b> (olmak): ich bin, du bist, er/sie ist, wir sind, ihr seid, sie/Sie sind.\n<b>heißen</b> (adı olmak): ich heiße, du heißt, Sie heißen.\nDüz cümlede fiil <b>ikinci sırada</b> durur: Ich komme aus der Türkei.",
+"der Name=isim|die Türkei=Türkiye|Deutschland=Almanya|die Stadt=şehir|das Land=ülke|wohnen=oturmak|kommen=gelmek|sprechen=konuşmak|lernen=öğrenmek|Türkisch=Türkçe|Deutsch=Almanca|ein bisschen=biraz",
+"Ich heiße Ayşe.=Benim adım Ayşe.|Ich komme aus der Türkei.=Türkiye'denim.|Ich wohne in Istanbul.=İstanbul'da oturuyorum.|Ich lerne Deutsch.=Almanca öğreniyorum.|Wie heißen Sie?=Adınız nedir?|Ich spreche ein bisschen Deutsch.=Biraz Almanca konuşuyorum.",
+"Ihr lernt euch in einem Deutschkurs kennen. Frage nach Name, Herkunft und Wohnort."),
+L("a1-3","A1","🔢","Sayılar ve yaş",
+"13–19 arası: sayı + <b>zehn</b> (dreizehn). 21'den itibaren önce birler söylenir: <b>einundzwanzig</b> = bir-ve-yirmi.\nYaş: Ich bin 50 Jahre alt.",
+"eins=bir|zwei=iki|drei=üç|vier=dört|fünf=beş|sechs=altı|sieben=yedi|acht=sekiz|neun=dokuz|zehn=on|zwanzig=yirmi|hundert=yüz",
+"Wie alt sind Sie?=Kaç yaşındasınız?|Ich bin fünfzig Jahre alt.=Elli yaşındayım.|Meine Telefonnummer ist neu.=Telefon numaram yeni.|Was kostet das?=Bu ne kadar?|Das kostet zwanzig Euro.=Bu yirmi avro.",
+"Ihr übt Zahlen: Alter, Preise und Telefonnummern."),
+L("a1-4","A1","👨‍👩‍👧","Aile",
+"Her ismin bir artikeli vardır: <b>der</b> (eril), <b>die</b> (dişil), <b>das</b> (nötr). Kelimeyi artikeliyle ezberleyin.\nBenim: <b>mein</b> Sohn, <b>meine</b> Tochter, <b>mein</b> Kind. <b>haben</b>: ich habe, du hast, er/sie hat.",
+"die Familie=aile|die Mutter=anne|der Vater=baba|die Tochter=kız evlat|der Sohn=oğul|die Schwester=kız kardeş|der Bruder=erkek kardeş|der Mann=adam / koca|die Frau=kadın / eş|das Kind=çocuk|die Großmutter=büyükanne|der Großvater=büyükbaba",
+"Ich habe zwei Kinder.=İki çocuğum var.|Das ist meine Tochter.=Bu benim kızım.|Mein Sohn ist Student.=Oğlum üniversite öğrencisi.|Haben Sie Geschwister?=Kardeşiniz var mı?|Ich liebe meine Familie.=Ailemi seviyorum.",
+"Ihr sprecht über eure Familien."),
+L("a1-5","A1","🕒","Saat ve günler",
+"Saat sormak: <b>Wie spät ist es?</b>\nDikkat: <b>halb drei</b> = 2.30 (üçe yarım).\nGünlerle <b>am</b> (am Montag), saatle <b>um</b> (um acht Uhr) kullanılır.",
+"die Uhr=saat|der Tag=gün|die Woche=hafta|heute=bugün|morgen=yarın|gestern=dün|der Montag=pazartesi|der Dienstag=salı|der Mittwoch=çarşamba|der Donnerstag=perşembe|der Freitag=cuma|der Samstag=cumartesi|der Sonntag=pazar",
+"Wie spät ist es?=Saat kaç?|Es ist halb drei.=Saat iki buçuk.|Am Montag habe ich Zeit.=Pazartesi vaktim var.|Wir treffen uns um acht Uhr.=Saat sekizde buluşuyoruz.",
+"Ihr verabredet einen Termin für nächste Woche."),
+L("a1-6","A1","🍎","Yiyecek ve içecek",
+"Nazik istek: <b>Ich möchte …</b> (… istiyorum).\nBelirtme halinde (Akkusativ) yalnız eril artikel değişir: der Kaffee → Ich möchte <b>einen</b> Kaffee.",
+"das Brot=ekmek|das Wasser=su|die Milch=süt|der Käse=peynir|das Ei=yumurta|der Apfel=elma|die Tomate=domates|das Fleisch=et|der Reis=pirinç|der Tee=çay|der Kaffee=kahve|der Zucker=şeker",
+"Ich möchte einen Tee, bitte.=Bir çay istiyorum, lütfen.|Das schmeckt sehr gut.=Bu çok lezzetli.|Ich habe Hunger.=Açım.|Ich habe Durst.=Susadım.|Guten Appetit!=Afiyet olsun!",
+"Du lädst zum Frühstück ein. Ihr sprecht über Essen und Trinken."),
+L("a1-7","A1","🛒","Alışveriş",
+"Olumsuzluk: isimlerle <b>kein/keine</b> (Ich habe kein Geld), fiil ve sıfatlarla <b>nicht</b> (Das ist nicht teuer).",
+"der Supermarkt=süpermarket|das Geld=para|der Preis=fiyat|teuer=pahalı|billig=ucuz|die Kasse=kasa|die Tüte=poşet|die Karte=kart|bar=nakit|die Größe=beden|das Kleid=elbise|die Schuhe=ayakkabılar",
+"Wo finde ich das Brot?=Ekmeği nerede bulurum?|Ich möchte mit Karte zahlen.=Kartla ödemek istiyorum.|Das ist zu teuer.=Bu çok pahalı.|Haben Sie das in meiner Größe?=Bunun benim bedenim var mı?|Ich schaue nur.=Sadece bakıyorum.",
+"Du bist Verkäuferin in einem Geschäft und die Lernende ist Kundin."),
+L("a1-8","A1","🏠","Ev",
+"Yer bildirirken <b>in, auf, unter</b> ile Dativ: der Tisch → auf <b>dem</b> Tisch, die Küche → in <b>der</b> Küche.\nin + dem = <b>im</b>.",
+"das Haus=ev|die Wohnung=daire|das Zimmer=oda|die Küche=mutfak|das Bad=banyo|das Wohnzimmer=oturma odası|das Schlafzimmer=yatak odası|der Tisch=masa|der Stuhl=sandalye|das Bett=yatak|das Fenster=pencere|die Tür=kapı",
+"Ich bin in der Küche.=Mutfaktayım.|Die Wohnung hat drei Zimmer.=Dairenin üç odası var.|Das Buch liegt auf dem Tisch.=Kitap masanın üstünde.|Machen Sie bitte das Fenster auf.=Lütfen pencereyi açın.",
+"Ihr beschreibt eure Wohnungen."),
+L("a1-9","A1","☀️","Günlük rutin",
+"Ayrılabilen fiillerde ön ek sona gider: <b>aufstehen</b> → Ich <b>stehe</b> um sieben <b>auf</b>.\nZaman başa gelirse fiil yine ikinci sırada kalır: Dann frühstücke ich.",
+"aufstehen=kalkmak|frühstücken=kahvaltı etmek|arbeiten=çalışmak|kochen=yemek pişirmek|putzen=temizlemek|einkaufen=alışveriş yapmak|fernsehen=televizyon izlemek|schlafen=uyumak|lesen=okumak|spazieren gehen=yürüyüşe çıkmak",
+"Ich stehe um sieben Uhr auf.=Saat yedide kalkıyorum.|Dann frühstücke ich.=Sonra kahvaltı ediyorum.|Am Abend koche ich.=Akşam yemek yapıyorum.|Ich gehe früh ins Bett.=Erken yatarım.",
+"Ihr erzählt euch euren Tagesablauf."),
+L("a1-10","A1","🗺️","Yol sorma",
+"Kibar rica için emir kipi: <b>Gehen Sie</b> geradeaus.\n<b>zu + dem = zum</b> (zum Bahnhof), <b>zu + der = zur</b> (zur Apotheke).",
+"der Bahnhof=gar|die Haltestelle=durak|der Bus=otobüs|die U-Bahn=metro|links=sol|rechts=sağ|geradeaus=düz|die Straße=sokak|die Apotheke=eczane|der Flughafen=havalimanı|die Fahrkarte=bilet|nah=yakın",
+"Entschuldigung, wo ist der Bahnhof?=Affedersiniz, gar nerede?|Gehen Sie geradeaus.=Düz gidin.|Dann nach links.=Sonra sola.|Wie komme ich zum Flughafen?=Havalimanına nasıl giderim?|Eine Fahrkarte, bitte.=Bir bilet, lütfen.",
+"Die Lernende ist in Berlin und fragt dich nach dem Weg."),
+L("a1-11","A1","🩺","Doktorda",
+"Ağrı anlatma: <b>Ich habe Kopfschmerzen</b> veya <b>Mein Bauch tut weh</b>.\nModal fiil kullanınca ikinci fiil sona gider: Sie <b>müssen</b> viel Wasser <b>trinken</b>.",
+"der Arzt=doktor|die Ärztin=kadın doktor|der Kopf=baş|der Bauch=karın|der Rücken=sırt|das Bein=bacak|die Hand=el|das Fieber=ateş|die Tablette=hap|das Rezept=reçete|krank=hasta|der Termin=randevu",
+"Ich brauche einen Termin.=Randevuya ihtiyacım var.|Ich habe Kopfschmerzen.=Başım ağrıyor.|Mein Rücken tut weh.=Sırtım ağrıyor.|Ich habe Fieber.=Ateşim var.|Gute Besserung!=Geçmiş olsun!",
+"Du bist Ärztin und die Lernende ist Patientin."),
+L("a1-12","A1","🌦️","Hava durumu",
+"Hava için <b>es</b> kullanılır: Es regnet. Es ist kalt.",
+"das Wetter=hava|die Sonne=güneş|der Regen=yağmur|der Schnee=kar|der Wind=rüzgâr|warm=ılık / sıcak|kalt=soğuk|heiß=çok sıcak|der Frühling=ilkbahar|der Sommer=yaz|der Herbst=sonbahar|der Winter=kış",
+"Wie ist das Wetter heute?=Bugün hava nasıl?|Es regnet.=Yağmur yağıyor.|Die Sonne scheint.=Güneş parlıyor.|Mir ist kalt.=Üşüyorum.|Im Sommer ist es heiß.=Yazın hava sıcak olur.",
+"Ihr plaudert über das Wetter und die Jahreszeiten."),
+L("a2-1","A2","⏪","Geçmiş zaman (Perfekt)",
+"Konuşma dilinde geçmiş: <b>haben/sein + Partizip II</b> (sonda).\nIch <b>habe</b> gekocht. Hareket bildiren fiillerde sein: Ich <b>bin</b> gegangen.",
+"gemacht=yaptı|gekocht=pişirdi|gegessen=yedi|getrunken=içti|gesehen=gördü|gelesen=okudu|gegangen=gitti|gekommen=geldi|gefahren=(araçla) gitti|geschlafen=uyudu",
+"Was hast du gestern gemacht?=Dün ne yaptın?|Ich habe Suppe gekocht.=Çorba pişirdim.|Ich bin spazieren gegangen.=Yürüyüşe çıktım.|Wir haben einen Film gesehen.=Bir film izledik.",
+"Frage nach dem letzten Wochenende. Übt das Perfekt."),
+L("a2-2","A2","💪","Modal fiiller",
+"<b>können</b> (yapabilmek), <b>müssen</b> (zorunda olmak), <b>wollen</b> (istemek), <b>dürfen</b> (izinli olmak), <b>sollen</b> (-meli).\nich kann, du kannst, er kann. Asıl fiil sonda: Ich kann gut kochen.",
+"können=-ebilmek|müssen=zorunda olmak|wollen=istemek|dürfen=izni olmak|sollen=-meli|schwimmen=yüzmek|backen=fırında pişirmek|helfen=yardım etmek|verstehen=anlamak|wiederholen=tekrarlamak",
+"Können Sie mir helfen?=Bana yardım edebilir misiniz?|Ich kann das nicht verstehen.=Bunu anlayamıyorum.|Können Sie das wiederholen?=Tekrar edebilir misiniz?|Ich muss heute arbeiten.=Bugün çalışmam gerekiyor.|Darf ich hier sitzen?=Buraya oturabilir miyim?",
+"Ihr sprecht darüber, was ihr könnt, müsst und wollt."),
+L("a2-3","A2","🔗","Neden söyleme: weil",
+"<b>weil</b> (çünkü) ile başlayan yan cümlede fiil <b>en sona</b> gider.\nIch lerne Deutsch, weil ich nach Deutschland reisen <b>will</b>.",
+"weil=çünkü|dass=-diği|wenn=eğer / -ince|aber=ama|oder=veya|deshalb=bu yüzden|die Reise=seyahat|glücklich=mutlu|müde=yorgun|wichtig=önemli",
+"Ich bin müde, weil ich viel gearbeitet habe.=Yorgunum çünkü çok çalıştım.|Ich glaube, dass er recht hat.=Bence o haklı.|Wenn ich Zeit habe, lese ich.=Vaktim olunca kitap okurum.|Deshalb lerne ich jeden Tag.=Bu yüzden her gün öğreniyorum.",
+"Frage oft 'Warum?', damit die Lernende mit 'weil' antwortet."),
+L("a2-4","A2","✈️","Seyahat ve otel",
+"Şehir ve ülkelere <b>nach</b> (nach Berlin). Artikelli ülkelere <b>in die</b> (in die Türkei, in die Schweiz).",
+"der Urlaub=tatil|das Hotel=otel|der Koffer=bavul|der Reisepass=pasaport|der Flug=uçuş|der Schlüssel=anahtar|das Meer=deniz|die Berge=dağlar|buchen=rezervasyon yapmak|abfahren=hareket etmek|ankommen=varmak",
+"Ich habe ein Zimmer reserviert.=Bir oda ayırttım.|Wann fährt der Zug ab?=Tren ne zaman kalkıyor?|Ich fliege nach Berlin.=Berlin'e uçuyorum.|Wo ist mein Koffer?=Bavulum nerede?",
+"Du arbeitest an der Hotelrezeption und die Lernende checkt ein."),
+L("a2-5","A2","⚖️","Karşılaştırma",
+"Üstünlük: sıfat + <b>-er</b> + <b>als</b> (billiger als).\nEn üstünlük: <b>am</b> + sıfat + <b>-sten</b> (am schönsten).\nDüzensiz: gut → besser → am besten.",
+"groß=büyük|klein=küçük|schön=güzel|schnell=hızlı|langsam=yavaş|alt=yaşlı / eski|neu=yeni|besser=daha iyi|mehr=daha çok|lieber=tercihen",
+"Istanbul ist größer als Berlin.=İstanbul Berlin'den büyük.|Ich trinke lieber Tee.=Çayı tercih ederim.|Der Zug ist schneller als der Bus.=Tren otobüsten hızlı.|Das finde ich am schönsten.=En güzeli bence bu.",
+"Vergleicht Städte, Essen und Jahreszeiten."),
+L("b1-1","B1","💭","Dilek ve kibarlık (Konjunktiv II)",
+"<b>würde + mastar</b> (…rdim), <b>hätte</b> (olsaydı / sahip olurdum), <b>wäre</b> (olurdum).\nKibar rica: Könnten Sie …? Ich hätte gern …",
+"der Wunsch=dilek|der Traum=hayal|die Möglichkeit=imkân|reisen=seyahat etmek|gewinnen=kazanmak|sich vorstellen=hayal etmek|gern=severek|vielleicht=belki|eigentlich=aslında|unbedingt=mutlaka",
+"Ich würde gern nach Deutschland reisen.=Almanya'ya gitmek isterdim.|Wenn ich Zeit hätte, würde ich mehr lesen.=Vaktim olsa daha çok okurdum.|Könnten Sie mir bitte helfen?=Bana yardım edebilir misiniz acaba?|Das wäre wunderbar.=Bu harika olurdu.",
+"Sprecht über Träume und Wünsche."),
+L("b1-2","B1","🧩","İlgi cümleleri",
+"İlgi zamiri (der/die/das) anlattığı isme uyar, fiil sona gider:\nDie Frau, <b>die</b> dort <b>steht</b>, ist meine Nachbarin.",
+"die Nachbarin=kadın komşu|die Kollegin=kadın iş arkadaşı|die Erinnerung=anı|die Erfahrung=deneyim|bekannt=tanınmış|gemütlich=rahat, samimi|sich erinnern=hatırlamak|erzählen=anlatmak",
+"Das ist die Frau, die nebenan wohnt.=Bu, yan tarafta oturan kadın.|Der Film, den ich gesehen habe, war gut.=İzlediğim film iyiydi.|Ich suche eine Wohnung, die nicht teuer ist.=Pahalı olmayan bir daire arıyorum.",
+"Bitte die Lernende, Personen und Dinge genauer zu beschreiben."),
+L("b1-3","B1","🗣️","Fikir belirtme",
+"Fikir: <b>Meiner Meinung nach</b> + fiil: Meiner Meinung nach <b>ist</b> das richtig.\n<b>obwohl</b> (-e rağmen) ile fiil sona gider.",
+"die Meinung=görüş|der Vorteil=avantaj|der Nachteil=dezavantaj|die Umwelt=çevre|die Gesundheit=sağlık|zustimmen=katılmak|obwohl=-e rağmen|trotzdem=yine de|einerseits=bir yandan|andererseits=öte yandan",
+"Meiner Meinung nach ist das richtig.=Bence bu doğru.|Da stimme ich zu.=Buna katılıyorum.|Ich sehe das anders.=Ben farklı düşünüyorum.|Obwohl es regnet, gehe ich spazieren.=Yağmura rağmen yürüyüşe çıkıyorum.",
+"Diskutiert freundlich über ein Alltagsthema."),
+];
+
+/* ================= DURUM ================= */
+const KEY="lena-almanca-v1";
+const DEF={name:"",level:"A1",gKey:"",eKey:"",eVoice:"",voiceMode:"auto",rate:0.9,showTr:true,big:false,gModel:"",xp:0,days:{},streakDay:"",streak:0,cards:[],done:{},custom:[],chat:[]};
+let S={...DEF};
+try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
+let storageWarned=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!storageWarned){storageWarned=true;toast("Telefon kayda izin vermiyor. Gizli sekme kullanmayın.")}}}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dayStr=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+let toastT;
+function toast(m,ms=4500){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toastT);toastT=setTimeout(()=>t.style.display="none",ms)}
+function addXP(n){
+  const today=dayStr(),y=new Date();y.setDate(y.getDate()-1);
+  S.xp+=n;S.days[today]=(S.days[today]||0)+n;
+  if(S.streakDay!==today){S.streak=S.streakDay===dayStr(y)?S.streak+1:1;S.streakDay=today}
+  save();
+}
+function streakNow(){const y=new Date();y.setDate(y.getDate()-1);return(S.streakDay===dayStr()||S.streakDay===dayStr(y))?S.streak:0}
+const allLessons=()=>[...LESSONS,...S.custom];
+
+/* ================= KELİME KARTLARI ================= */
+function addCard(de,tr){if(!de||!tr)return false;if(S.cards.some(c=>c.de.toLowerCase()===de.toLowerCase()))return false;S.cards.push({de,tr,box:0,due:Date.now()});save();return true}
+const dueCards=()=>S.cards.filter(c=>c.due<=Date.now());
+
+/* ================= KARAKTER ================= */
+function avatar(cls=""){return `<svg class="avatar ${cls}" viewBox="0 0 300 300" role="img" aria-label="Lena">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9a6ff"/><stop offset="1" stop-color="#8fe3e8"/></linearGradient>
+<linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3b2a"/><stop offset="1" stop-color="#3f2119"/></linearGradient>
+<clipPath id="clip"><circle cx="150" cy="150" r="136"/></clipPath></defs>
+<circle cx="150" cy="150" r="136" fill="url(#bg)"/>
+<circle class="ring" cx="150" cy="150" r="145" fill="none" stroke="#6c47d9" stroke-width="4" stroke-dasharray="60 24 8 24" stroke-linecap="round"/>
+<g clip-path="url(#clip)"><g class="head">
+<path d="M72 150C62 70 108 42 152 42s92 30 80 112c-6 45 18 72 8 100-20 20-52 6-52 6H112s-34 14-52-8c-6-30 18-58 12-102Z" fill="url(#hair)"/>
+<path d="M54 300c6-52 46-68 74-72h44c28 4 68 20 74 72Z" fill="#6c47d9"/>
+<path d="M130 190h40v40c-6 18-34 18-40 0Z" fill="#eeb695"/>
+<ellipse cx="150" cy="140" rx="64" ry="72" fill="#f8cbaa"/>
+<path d="M84 138C80 80 112 56 152 56c42 0 70 28 66 82-22-6-40-24-48-46-16 28-50 44-86 46Z" fill="url(#hair)"/>
+<path d="M108 117q14-9 28-1M164 116q14-8 28 1" fill="none" stroke="#5a3022" stroke-width="4" stroke-linecap="round"/>
+<g class="eyes"><ellipse cx="123" cy="138" rx="12" ry="13" fill="#fff"/><ellipse cx="177" cy="138" rx="12" ry="13" fill="#fff"/>
+<circle cx="124" cy="139" r="8" fill="#2f6f73"/><circle cx="176" cy="139" r="8" fill="#2f6f73"/><circle cx="124" cy="139" r="3.8" fill="#14232a"/><circle cx="176" cy="139" r="3.8" fill="#14232a"/>
+<circle cx="127" cy="136" r="2.6" fill="#fff"/><circle cx="179" cy="136" r="2.6" fill="#fff"/>
+<path d="M110 132q13-12 26 0M164 132q13-12 26 0" fill="none" stroke="#3a1d15" stroke-width="3" stroke-linecap="round"/></g>
+<path d="M150 146q-5 16 3 19" fill="none" stroke="#d99a7b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="106" cy="164" r="11" fill="#f39a96" opacity=".45"/><circle cx="194" cy="164" r="11" fill="#f39a96" opacity=".45"/>
+<path class="mouth-closed" d="M130 180q20 18 40 0" fill="none" stroke="#b4485a" stroke-width="5" stroke-linecap="round"/>
+<g class="mouth-open"><ellipse cx="150" cy="185" rx="15" ry="12" fill="#8d2f43"/><path d="M139 178h22q-11 6-22 0Z" fill="#fff"/></g>
+<circle cx="86" cy="158" r="5" fill="#ffd36b"/><circle cx="214" cy="158" r="5" fill="#ffd36b"/>
+</g></g></svg>`}
+let mood="";
+function setMood(m){mood=m;document.querySelectorAll(".avatar").forEach(a=>{a.classList.remove("speaking","listening","thinking");if(m)a.classList.add(m)});
+  const s=$("#status");if(s)s.textContent={speaking:"Lena konuşuyor…",listening:"Sizi dinliyorum… bitince tekrar dokunun",thinking:"Lena düşünüyor…"}[m]||""}
+
+/* ================= SES ÇIKIŞI ================= */
+const player=new Audio();
+let unlocked=false,speakSeq=0,voiceList=[],elevenOff=false;
+const ttsCache=new Map();
+const SILENT="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==";
+function unlockAudio(){ /* iOS: ses yalnızca bir dokunuştan sonra çalabilir */
+  if(unlocked)return;unlocked=true;
+  player.src=SILENT;player.play().catch(()=>{unlocked=false});
+  if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}
+}
+document.addEventListener("click",unlockAudio,true);
+if(window.speechSynthesis)speechSynthesis.getVoices();
+function stopSpeak(){speakSeq++;player.onended=player.onerror=null;player.pause();if(window.speechSynthesis)speechSynthesis.cancel();if(mood==="speaking")setMood("")}
+async function speak(text,slow=false){
+  stopSpeak();const seq=speakSeq;if(!text)return;
+  const rate=slow?0.65:Number(S.rate)||1;
+  if(S.voiceMode!=="phone"&&S.eKey&&!elevenOff){
+    try{
+      const url=await elevenAudio(text);if(seq!==speakSeq)return;
+      player.src=url;player.defaultPlaybackRate=rate;player.playbackRate=rate;
+      player.onended=player.onerror=()=>{if(seq===speakSeq)setMood("")};
+      await player.play();if(seq===speakSeq&&!player.paused)setMood("speaking");return;
+    }catch(e){
+      if(seq!==speakSeq)return;
+      if(e.name==="NotAllowedError"){toast("Sesi duymak için 🔊 düğmesine dokunun.");return}
+      if(e.fatal)elevenOff=true;
+      toast("ElevenLabs sesi çalışmadı, telefon sesi kullanılıyor. "+e.message,7000);
+    }
+  }
+  phoneSpeak(text,rate,seq);
+}
+function germanVoice(){
+  const v=speechSynthesis.getVoices().filter(x=>/^de([-_]|$)/i.test(x.lang));
+  for(const n of["Anna","Helena","Petra","Katja","Marlene","Vicki","Sandy","Shelley","Flo","Google Deutsch"]){const hit=v.find(x=>x.name.includes(n));if(hit)return hit}
+  return v[0];
+}
+function phoneSpeak(text,rate,seq){
+  if(!window.speechSynthesis){toast("Bu cihazda telefon sesi yok.");return}
+  const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";const v=germanVoice();if(v)u.voice=v;u.rate=rate;u.pitch=1.05;
+  u.onstart=()=>{if(seq===speakSeq)setMood("speaking")};
+  u.onend=u.onerror=()=>{if(seq===speakSeq)setMood("")};
+  speechSynthesis.speak(u);
+}
+async function elevenFetch(path,opt={}){
+  const r=await fetch("https://api.elevenlabs.io"+path,{...opt,headers:{"xi-api-key":S.eKey,...(opt.headers||{})}});
+  if(!r.ok){
+    let d="";try{const j=await r.json();d=j.detail?.message||j.detail?.status||(typeof j.detail==="string"?j.detail:"")}catch(e){}
+    const err=new Error(r.status===401?"Anahtar veya izinler hatalı / kredi bitmiş olabilir. "+d:r.status===402?"Bu ses ücretli plan istiyor. "+d:"Hata "+r.status+" "+d);
+    err.status=r.status;err.fatal=[401,402,403].includes(r.status);throw err;
+  }
+  return r;
+}
+async function loadVoices(){const j=await(await elevenFetch("/v2/voices?page_size=100")).json();voiceList=(j.voices||[]).filter(v=>(v.labels?.gender||"").toLowerCase()==="female");return voiceList}
+const TALIA="OZ0L6eISlOejga3XjDFt"; /* ElevenLabs'in önerdiği sıcak kadın sesi */
+async function pickVoice(){
+  if(S.eVoice)return S.eVoice;
+  try{
+    const list=await loadVoices();
+    const de=list.find(v=>(v.verified_languages||[]).some(l=>l.language==="de"));
+    /* "professional" = kütüphane sesi (ücretsiz planda API ile çalışmaz), sona bırak */
+    const own=list.filter(v=>v.category!=="professional");
+    const v=own.find(x=>x===de)||own[0]||de||list[0];if(v){S.eVoice=v.voice_id;save();return v.voice_id}
+  }catch(e){/* anahtarda ses listeleme izni olmayabilir */}
+  return TALIA;
+}
+async function elevenAudio(text){
+  const voice=await pickVoice(),k=voice+"|"+text;
+  if(ttsCache.has(k))return ttsCache.get(k);
+  const r=await elevenFetch("/v1/text-to-speech/"+encodeURIComponent(voice)+"?output_format=mp3_44100_128",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,model_id:"eleven_flash_v2_5",language_code:"de"})});
+  const url=URL.createObjectURL(await r.blob());ttsCache.set(k,url);
+  if(ttsCache.size>60){const first=ttsCache.keys().next().value;URL.revokeObjectURL(ttsCache.get(first));ttsCache.delete(first)}
+  return url;
+}
+
+/* ================= GEMINI ================= */
+const MODELS=["gemini-3.8-flash","gemini-3.5-flash-lite","gemini-flash-latest"];
+const T={type:"STRING"};
+const obj=(p)=>({type:"OBJECT",properties:p,required:Object.keys(p)});
+const arr=(items)=>({type:"ARRAY",items});
+const PAIR=obj({de:T,tr:T});
+async function gemini(system,contents,schema){
+  if(!S.gKey)throw new Error("Önce Ayarlar bölümüne Gemini anahtarını girin.");
+  const models=[...new Set([S.gModel,...MODELS].filter(Boolean))];
+  let last;
+  for(const m of models){
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),45000);
+    try{
+      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{
+        method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json","x-goog-api-key":S.gKey},
+        body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents,generationConfig:{responseMimeType:"application/json",responseSchema:schema}})});
+      if(!r.ok){
+        let d="";try{d=(await r.json()).error?.message||""}catch(e){}
+        last=new Error(r.status===429?"Gemini ücretsiz sınırı doldu. Biraz sonra tekrar deneyin.":/api key/i.test(d)||r.status===401||r.status===403?"Gemini anahtarı kabul edilmedi. Ayarlardan kontrol edin.":"Gemini hatası "+r.status+": "+d);
+        if([404,429,500,503,529].includes(r.status))continue;
+        throw last;
+      }
+      const j=await r.json();
+      const txt=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||"").join("").replace(/^```(json)?|```$/g,"").trim();
+      try{return JSON.parse(txt)}catch(e){last=new Error("Lena'nın cevabı okunamadı. Tekrar deneyin.");continue}
+    }catch(e){
+      if(e===last)throw e;
+      last=new Error(e.name==="AbortError"?"Cevap çok gecikti. Tekrar deneyin.":"İnternet bağlantısını kontrol edin.");
+    }finally{clearTimeout(timer)}
+  }
+  throw last;
+}
+
+/* ================= MİKROFON ================= */
+let rec=null;
+async function startRec(onDone){
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){toast("Mikrofon desteklenmiyor. Sayfayı https adresinden Safari ile açın.");return false}
+  stopSpeak();
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
+  catch(e){toast("Mikrofon izni gerekli. iPhone Ayarlar → Safari → Mikrofon bölümünden izin verin.",7000);return false}
+  const chunks=[],mr=new MediaRecorder(stream),me={mr,cancel:false};
+  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  mr.onstop=async()=>{
+    clearTimeout(me.timer);stream.getTracks().forEach(t=>t.stop());if(rec===me)rec=null;
+    document.querySelectorAll(".rec").forEach(b=>b.classList.remove("rec"));setMood("");
+    if(me.cancel)return;
+    const blob=new Blob(chunks,{type:mr.mimeType||"audio/mp4"});
+    if(blob.size<1500){toast("Ses duyulmadı, tekrar deneyin.");return}
+    try{onDone(await toPart(blob))}catch(e){toast("Ses işlenemedi, tekrar deneyin.")}
+  };
+  mr.start();rec=me;me.timer=setTimeout(()=>stopRec(),45000);setMood("listening");return true;
+}
+function stopRec(cancel=false){if(rec){rec.cancel=cancel;if(rec.mr.state!=="inactive")rec.mr.stop()}}
+const b64=blob=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(",")[1]);f.onerror=rej;f.readAsDataURL(blob)});
+async function toPart(blob){ /* mümkünse 16 kHz WAV'a çevir */
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext,ctx=new AC();
+    const buf=await ctx.decodeAudioData(await blob.arrayBuffer());ctx.close();
+    const ch=buf.getChannelData(0),step=buf.sampleRate/16000,n=Math.floor(ch.length/step);
+    const v=new DataView(new ArrayBuffer(44+n*2)),w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+    w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+    v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+    for(let i=0;i<n;i++){const s=Math.max(-1,Math.min(1,ch[Math.floor(i*step)]));v.setInt16(44+i*2,s*32767,true)}
+    return{inlineData:{mimeType:"audio/wav",data:await b64(new Blob([v]))}};
+  }catch(e){
+    const t=blob.type.split(";")[0];
+    return{inlineData:{mimeType:t==="audio/mp4"?"audio/m4a":t,data:await b64(blob)}};
+  }
+}
+
+/* ================= EKRAN YÖNETİMİ ================= */
+let view="home",viewSeq=0;
+const NAV=[["home","🏠","Ana"],["chat","💬","Konuş"],["lessons","📚","Dersler"],["cards","🗂️","Kelimeler"],["settings","⚙️","Ayarlar"]];
+function go(v,arg){
+  stopSpeak();stopRec(true);viewSeq++;view=v;mood="";
+  const tab={lesson:"lessons",quiz:"lessons"}[v]||v;
+  $("#nav").innerHTML=NAV.map(n=>`<button data-go="${n[0]}" class="${tab===n[0]?"on":""}"><span>${n[1]}</span>${n[2]}</button>`).join("");
+  $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.go));
+  VIEWS[v](arg);window.scrollTo(0,0);
+}
+function paint(html){$("#app").innerHTML=html}
+function on(sel,fn){document.querySelectorAll(sel).forEach(el=>el.onclick=()=>fn(el))}
+const VIEWS={};
+
+/* ---------- Ana sayfa ---------- */
+const TIPS=[["Übung macht den Meister.","Pratik ustalaştırır."],["Aller Anfang ist schwer.","Her başlangıç zordur."],["Du schaffst das!","Bunu başaracaksın!"],["Schritt für Schritt.","Adım adım."],["Es ist nie zu spät.","Hiçbir zaman geç değil."]];
+VIEWS.home=()=>{
+  const today=S.days[dayStr()]||0,tip=TIPS[new Date().getDate()%TIPS.length];
+  const next=allLessons().find(l=>l.level===S.level&&!S.done[l.id])||allLessons().find(l=>!S.done[l.id])||LESSONS[0];
+  paint(`${avatar()}<h1 style="text-align:center">Hallo${S.name?" "+esc(S.name):""}! 👋</h1>
+  <div class="card row"><div class="grow"><b>${esc(tip[0])}</b><div class="mut">${esc(tip[1])}</div></div><button class="ib" id="tip" aria-label="Dinle">🔊</button></div>
+  ${!S.gKey?`<div class="fix">Lena ile sohbet için Ayarlar'a Gemini anahtarını girin. Dersler anahtarsız da çalışır.<button class="btn full" data-v="settings">Ayarlara git</button></div>`:""}
+  <div class="card"><div class="row"><b class="grow">Günlük hedef</b><span>${Math.min(today,50)}/50 puan</span></div><div class="bar" style="margin:8px 0"><i style="width:${Math.min(100,today*2)}%"></i></div>
+  <div class="mut">🔥 ${streakNow()} gün üst üste · ⭐ ${S.xp} toplam puan · 🗂️ ${S.cards.length} kelime</div></div>
+  <div class="grid">
+   <button class="tile" data-v="chat"><span class="e">💬</span><b>Lena ile konuş</b><span class="mut">Her konuda</span></button>
+   <button class="tile" id="next"><span class="e">${esc(next.icon)}</span><b>Sıradaki ders</b><span class="mut">${esc(next.title)}</span></button>
+   <button class="tile" data-v="cards"><span class="e">🗂️</span><b>Tekrar</b><span class="mut">${dueCards().length} kart bekliyor</span></button>
+   <button class="tile" data-v="lessons"><span class="e">📚</span><b>Tüm dersler</b><span class="mut">${Object.keys(S.done).length}/${allLessons().length} tamamlandı</span></button>
+  </div>`);
+  on("[data-v]",b=>go(b.dataset.v));on("#next",()=>go("lesson",next.id));on("#tip",()=>speak(tip[0]));
+};
+
+/* ---------- Sohbet ---------- */
+let scenario=null,busy=false;
+const TOPICS=["Bugün neler yaptım","Yemek tarifleri","Ailem","Seyahat","Film ve diziler","Bahçe ve çiçekler","Sağlık","Hava durumu"];
+function chatSystem(){return `Du bist Lena, eine herzliche, geduldige junge Deutschlehrerin (eine KI-Figur) in einer Lern-App. Deine Schülerin ist eine erwachsene Frau, Muttersprache Türkisch${S.name?", sie heißt "+S.name:""}. Niveau: ${S.level}.
+Du kannst über jedes Thema sprechen. Antworte auf Deutsch passend zum Niveau (A1: sehr kurze einfache Sätze; A2: einfach; B1/B2: natürlicher), höchstens 3 Sätze, und stelle meistens eine Frage, damit das Gespräch weitergeht.
+Schreibt oder spricht sie Türkisch, beantworte ihr Anliegen: zeige in reply_de, wie man es auf Deutsch sagt, und erkläre in reply_tr auf Türkisch.
+Felder: heard = bei Audio wörtlich das Gesagte, sonst leer. reply_de = deine Antwort nur auf Deutsch, ohne Emojis. reply_tr = türkische Übersetzung bzw. Erklärung. correction_de = korrigierte Fassung ihres letzten deutschen Satzes, falls er Fehler hatte, sonst leer. correction_tr = kurze türkische Erklärung des Fehlers, sonst leer. new_words = 0 bis 3 nützliche Wörter aus deiner Antwort (Nomen mit Artikel). suggestions = genau 2 mögliche Antworten, die sie sagen könnte.
+Wenn das Audio unverständlich oder still ist, erfinde nichts, sondern bitte sie, es zu wiederholen.${scenario?"\nHeutige Situation: "+scenario.role:""}`}
+const CHAT_SCHEMA=obj({heard:T,reply_de:T,reply_tr:T,correction_de:T,correction_tr:T,new_words:arr(PAIR),suggestions:arr(PAIR)});
+VIEWS.chat=(arg)=>{
+  if(arg){scenario=arg;S.chat=[];save()}
+  paint(`${avatar("sm")}<div class="status mut" id="status" aria-live="polite"></div>
+  <div class="row" style="margin-bottom:8px"><span class="grow mut">${scenario?"Konu: "+esc(scenario.title):"Serbest sohbet"} · ${esc(S.level)}</span><button class="ib" id="trt">${S.showTr?"Türkçeyi gizle":"Türkçeyi göster"}</button><button class="ib" id="new">Yeni</button></div>
+  <div id="log"></div><div id="sugg" class="wrap"></div>
+  <div class="composer"><div class="row"><button class="mic" id="mic" aria-label="Konuş">🎤</button><input id="txt" class="grow" placeholder="Almanca veya Türkçe yazın" autocomplete="off" enterkeyhint="send"><button class="btn" id="send" aria-label="Gönder">➤</button></div></div>`);
+  drawLog();
+  on("#trt",b=>{S.showTr=!S.showTr;save();b.textContent=S.showTr?"Türkçeyi gizle":"Türkçeyi göster";drawLog()});
+  on("#new",()=>{stopSpeak();stopRec(true);scenario=null;S.chat=[];save();go("chat")});
+  const send=()=>{const t=$("#txt").value.trim();if(t&&!busy){$("#txt").value="";ask({text:t})}};
+  on("#send",send);$("#txt").onkeydown=e=>{if(e.key==="Enter")send()};
+  let starting=false;
+  on("#mic",async b=>{
+    if(rec){stopRec();return}
+    if(busy||starting)return;
+    if(!S.gKey){toast("Önce Ayarlar bölümüne Gemini anahtarını girin.");return}
+    starting=true;const seq=viewSeq;
+    if(await startRec(part=>ask({audio:part}))){if(seq!==viewSeq)stopRec(true);else b.classList.add("rec")}
+    starting=false;
+  });
+};
+function drawLog(){
+  const log=$("#log");if(!log)return;
+  if(!S.chat.length){
+    log.innerHTML=`<div class="msg ai"><b>Hallo! Ich bin Lena. Worüber möchtest du sprechen?</b>${S.showTr?'\n<span class="mut">Merhaba! Ben Lena. Ne hakkında konuşmak istersin?</span>':""}</div><div class="wrap">${(scenario?["Başlayalım"]:TOPICS).map(t=>`<button class="chip topic">${esc(t)}</button>`).join("")}</div>`;
+    on(".topic",b=>ask({text:scenario?"Lass uns anfangen.":"Şu konuda konuşmak istiyorum: "+b.textContent}));
+  }else{
+    log.innerHTML=S.chat.map((m,i)=>m.me?`<div class="msg me">${esc(m.text)}</div>`:
+    `${m.cde?`<div class="fix">✏️ <b>${esc(m.cde)}</b><div>${esc(m.ctr)}</div></div>`:""}
+     <div class="msg ai"><b>${esc(m.de)}</b>${S.showTr?`\n<span class="mut">${esc(m.tr)}</span>`:""}
+<span class="wrap" style="margin-top:6px"><button class="ib say" data-i="${i}">🔊 Dinle</button><button class="ib slow" data-i="${i}">🐢 Yavaş</button>${(m.words||[]).map((w,k)=>`<button class="ib word" data-i="${i}" data-k="${k}">＋ ${esc(w.de)} = ${esc(w.tr)}</button>`).join("")}</span></div>`).join("");
+    on(".say",b=>speak(S.chat[b.dataset.i].de));on(".slow",b=>speak(S.chat[b.dataset.i].de,true));
+    on(".word",b=>{const w=S.chat[b.dataset.i].words[b.dataset.k];toast(addCard(w.de,w.tr)?"Kelimelere eklendi ✓":"Bu kelime zaten var")});
+  }
+  const last=S.chat[S.chat.length-1],sg=$("#sugg");
+  sg.innerHTML=last&&!last.me?(last.sugg||[]).map((s,k)=>`<button class="chip sg" data-k="${k}"><b>${esc(s.de)}</b>${S.showTr?`<br><span class="mut">${esc(s.tr)}</span>`:""}</button>`).join(""):"";
+  on(".sg",b=>ask({text:last.sugg[b.dataset.k].de}));
+}
+async function ask({text,audio}){
+  if(busy)return;
+  if(!S.gKey){toast("Önce Ayarlar bölümüne Gemini anahtarını girin.");return}
+  busy=true;stopSpeak();const chat=S.chat;
+  const history=chat.slice(-16).map(m=>({role:m.me?"user":"model",parts:[{text:m.me?m.text:m.de}]}));
+  while(history.length&&history[0].role==="model")history.shift();
+  const mine={me:true,text:audio?"🎤 …":text};chat.push(mine);drawLog();setMood("thinking");
+  window.scrollTo(0,document.body.scrollHeight);
+  try{
+    const r=await gemini(chatSystem(),[...history,{role:"user",parts:[audio||{text}]}],CHAT_SCHEMA);
+    if(chat!==S.chat)return; /* bu arada yeni sohbet açıldı */
+    if(audio)mine.text="🎤 "+(r.heard||"(anlaşılamadı)");
+    chat.push({de:r.reply_de,tr:r.reply_tr,cde:r.correction_de,ctr:r.correction_tr,words:(r.new_words||[]).slice(0,3),sugg:(r.suggestions||[]).slice(0,2)});
+    if(chat.length>60)chat.splice(0,chat.length-60);
+    addXP(5);
+    if(view==="chat"){setMood("");drawLog();window.scrollTo(0,document.body.scrollHeight);speak(r.reply_de)}
+  }catch(e){
+    const i=chat.indexOf(mine);if(i>=0)chat.splice(i,1);save();
+    if(view==="chat"){setMood("");drawLog();if(text&&$("#txt"))$("#txt").value=text}
+    toast(e.message,7000);
+  }finally{busy=false}
+}
+
+/* ---------- Dersler ---------- */
+let levelTab=null;
+VIEWS.lessons=()=>{
+  const lv=levelTab||(S.level==="B2"?"B1":S.level);
+  paint(`<h1>Dersler</h1><div class="wrap" style="margin-bottom:12px">${["A1","A2","B1","Benim"].map(x=>`<button class="btn ${x===lv?"":"sec"} lv">${x}</button>`).join("")}</div>
+  ${lv==="Benim"?`<div class="card"><b>Yapay zekâ ile yeni ders</b><div class="mut">İstediğiniz konuyu yazın.</div><input id="topic" placeholder="örn. pazarda pazarlık" style="margin-top:8px"><button class="btn full" id="gen">Dersi hazırla</button></div>`:""}
+  ${(lv==="Benim"?S.custom:LESSONS.filter(l=>l.level===lv)).map(l=>`<button class="opt open" data-id="${esc(l.id)}"><span class="row"><span style="font-size:1.5rem">${esc(l.icon)}</span><span class="grow"><b>${esc(l.title)}</b><br><span class="mut">${l.words.length} kelime · ${l.phrases.length} cümle</span></span><span>${S.done[l.id]?"✅ %"+S.done[l.id]:"›"}</span></span></button>`).join("")}`);
+  on(".lv",b=>{levelTab=b.textContent;go("lessons")});on(".open",b=>go("lesson",b.dataset.id));
+  on("#gen",async b=>{
+    const t=$("#topic").value.trim();if(!t){toast("Bir konu yazın.");return}
+    b.disabled=true;b.textContent="Hazırlanıyor…";const seq=viewSeq;
+    try{
+      const r=await gemini("Du bist Deutschlehrerin für eine türkischsprachige Erwachsene. Erstelle fehlerfreie Lektionen. Nomen immer mit Artikel.",
+        [{role:"user",parts:[{text:`Niveau ${S.level}. Thema (türkisch): ${t}. title und grammar auf Türkisch, icon ein Emoji, 10 words und 5 phrases (de + tr), role: kurze deutsche Beschreibung eines Rollenspiels.`}]}],
+        obj({title:T,icon:T,grammar:T,words:arr(PAIR),phrases:arr(PAIR),role:T}));
+      const w=(r.words||[]).filter(x=>x.de&&x.tr).map(x=>[x.de,x.tr]),p=(r.phrases||[]).filter(x=>x.de&&x.tr).map(x=>[x.de,x.tr]);
+      if(w.length<4||p.length<1)throw new Error("Ders eksik geldi, tekrar deneyin.");
+      const les={id:"c"+Date.now(),level:S.level,icon:r.icon||"✨",title:r.title||t,grammar:esc(r.grammar),words:w,phrases:p,role:r.role||t};
+      S.custom.unshift(les);S.custom=S.custom.slice(0,30);save();
+      if(seq===viewSeq)go("lesson",les.id);else toast("Yeni ders hazır ✓");
+    }catch(e){toast(e.message,7000);if(seq===viewSeq){b.disabled=false;b.textContent="Dersi hazırla"}}
+  });
+};
+VIEWS.lesson=(id)=>{
+  const l=allLessons().find(x=>x.id===id);if(!l){go("lessons");return}
+  const row=(p,k,i)=>`<div class="card"><div class="row"><div class="grow"><b>${esc(p[0])}</b><div class="mut">${esc(p[1])}</div></div><button class="ib play" data-k="${k}" data-i="${i}" aria-label="Dinle">🔊</button><button class="ib pron" data-k="${k}" data-i="${i}" aria-label="Telaffuz">🎤</button></div><div class="res"></div></div>`;
+  paint(`<button class="ib" id="back">‹ Dersler</button><h1>${esc(l.icon)} ${esc(l.title)}</h1>
+  <div class="card"><b>📝 Dil bilgisi</b><div style="white-space:pre-wrap">${l.grammar}</div></div>
+  <button class="btn full" id="quiz">✅ Alıştırmayı başlat</button><button class="btn sec full" id="talk">💬 Bu konuyu Lena ile konuş</button><button class="btn sec full" id="addall">🗂️ Kelimeleri tekrar kartlarına ekle</button>
+  <p class="mut">🔊 dinleyin, sonra 🎤 ile siz söyleyin (bitince tekrar dokunun).</p>
+  <h2>Kelimeler</h2>${l.words.map((p,i)=>row(p,"words",i)).join("")}<h2>Cümleler</h2>${l.phrases.map((p,i)=>row(p,"phrases",i)).join("")}`);
+  on("#back",()=>go("lessons"));on("#quiz",()=>go("quiz",l));on("#talk",()=>go("chat",{title:l.title,role:l.role}));
+  on("#addall",()=>{const n=l.words.filter(w=>addCard(w[0],w[1])).length;toast(n?n+" kelime eklendi ✓":"Hepsi zaten ekli")});
+  on(".play",b=>speak(l[b.dataset.k][b.dataset.i][0]));
+  let starting=false;
+  on(".pron",async b=>{
+    if(rec){stopRec();return}
+    if(starting)return;
+    if(!S.gKey){toast("Telaffuz kontrolü için Gemini anahtarı gerekli.");return}
+    const target=l[b.dataset.k][b.dataset.i][0],out=b.closest(".card").querySelector(".res"),seq=viewSeq;
+    starting=true;
+    const ok=await startRec(async part=>{
+      out.innerHTML='<div class="mut">Dinliyorum…</div>';
+      try{
+        const r=await gemini("Du bewertest die deutsche Aussprache einer türkischsprachigen Anfängerin, freundlich und ehrlich. Bei Stille oder anderem Text: score 0. feedback_tr: höchstens 2 Sätze auf Türkisch mit einem konkreten Aussprachetipp.",
+          [{role:"user",parts:[{text:"Zielsatz: "+target},part]}],obj({heard:T,score:{type:"INTEGER"},feedback_tr:T}));
+        const sc=Math.max(0,Math.min(100,Number(r.score)||0));
+        out.innerHTML=`<div class="fix"><b>${sc>=75?"🌟":sc>=45?"👍":"🔁"} ${sc}/100</b> · Duyduğum: ${esc(r.heard||"—")}<div>${esc(r.feedback_tr)}</div></div>`;
+        if(sc>=45)addXP(3);
+      }catch(e){out.innerHTML="";toast(e.message,7000)}
+    });
+    if(ok){if(seq!==viewSeq)stopRec(true);else b.classList.add("rec")}
+    starting=false;
+  });
+};
+
+/* ---------- Alıştırma ---------- */
+function makeQuiz(l){
+  const all=l.words,others=(i,k)=>shuffle([...new Set(all.map(w=>w[k]))].filter(x=>x!==all[i][k])).slice(0,3);
+  const order=shuffle(all.map((_,i)=>i)),q=[];
+  order.slice(0,9).forEach((i,n)=>{
+    const w=all[i],type=n%3;
+    if(type===0)q.push({t:"Bu ne demek?",show:w[0],say:w[0],ans:w[1],opts:shuffle([w[1],...others(i,1)])});
+    else if(type===1)q.push({t:"Almancası hangisi?",show:w[1],ans:w[0],opts:shuffle([w[0],...others(i,0)]),after:w[0]});
+    else q.push({t:"Dinleyin: ne duydunuz?",listen:w[0],ans:w[0],opts:shuffle([w[0],...others(i,0)])});
+  });
+  shuffle(all.filter(w=>/^(der|die|das) /.test(w[0])&&w[0]!=="die Schuhe"&&w[0]!=="die Berge")).slice(0,2).forEach(w=>{
+    const [art,...rest]=w[0].split(" ");q.push({t:"Doğru artikel hangisi?",show:"___ "+rest.join(" "),ans:art,opts:["der","die","das"],after:w[0]})});
+  shuffle(l.phrases.filter(p=>p[0].split(" ").length>2)).slice(0,3).forEach(p=>q.push({t:"Cümleyi sıraya dizin",show:p[1],order:p[0].split(" "),ans:p[0]}));
+  return shuffle(q);
+}
+VIEWS.quiz=(l)=>{
+  const qs=makeQuiz(l);let n=0,score=0;
+  function show(){
+    stopSpeak();
+    if(n>=qs.length){
+      const pct=Math.round(score/qs.length*100);
+      if(pct>=60)S.done[l.id]=Math.max(S.done[l.id]||0,pct);
+      addXP(score*3);
+      paint(`${avatar()}<h1 style="text-align:center">${pct>=80?"Super! 🎉":pct>=60?"Gut gemacht! 👏":"Weiter üben! 💪"}</h1><div class="card" style="text-align:center">${qs.length} sorudan <b>${score}</b> doğru (%${pct})<div class="mut">${pct>=60?"Ders tamamlandı.":"Dersin tamamlanması için %60 gerekli."}</div></div><button class="btn full" id="again">Tekrar çöz</button><button class="btn sec full" id="back">Derse dön</button>`);
+      on("#again",()=>go("quiz",l));on("#back",()=>go("lesson",l.id));return;
+    }
+    const q=qs[n];
+    paint(`<div class="row"><button class="ib" id="back">✕</button><div class="bar grow"><i style="width:${n/qs.length*100}%"></i></div><span class="mut">${n+1}/${qs.length}</span></div>
+    <h2>${q.t}</h2>${q.show?`<div class="card" style="font-size:1.3rem;text-align:center"><b>${esc(q.show)}</b>${q.say?' <button class="ib say">🔊</button>':""}</div>`:""}
+    ${q.listen?'<div class="row" style="justify-content:center;margin-bottom:12px"><button class="btn say">🔊 Dinle</button><button class="btn sec slow">🐢 Yavaş</button></div>':""}
+    <div id="body"></div><div id="fb"></div>`);
+    on("#back",()=>go("lesson",l.id));on(".say",()=>speak(q.listen||q.say));on(".slow",()=>speak(q.listen,true));
+    if(q.listen)speak(q.listen);
+    const done=ok=>{
+      if(ok)score++;
+      $("#fb").innerHTML=`<div class="fix">${ok?"✅ Richtig! Doğru.":"❌ Doğrusu: <b>"+esc(q.ans)+"</b>"}</div><button class="btn full" id="go">Devam</button>`;
+      on("#go",()=>{n++;show()});
+      if(q.order||q.after)speak(q.after||q.ans);
+      $("#go").scrollIntoView({block:"nearest"});
+    };
+    if(q.order){
+      let bank=shuffle(q.order.map((w,i)=>({w,i}))),picked=[],locked=false;
+      const draw=()=>{
+        $("#body").innerHTML=`<div class="card wrap" style="min-height:70px">${picked.map((x,k)=>`<button class="chip un" data-k="${k}">${esc(x.w)}</button>`).join("")}</div><div class="wrap" style="margin-bottom:12px">${bank.map((x,k)=>`<button class="chip pick" data-k="${k}">${esc(x.w)}</button>`).join("")}</div>`;
+        on(".pick",b=>{if(locked)return;picked.push(...bank.splice(b.dataset.k,1));draw();if(!bank.length){locked=true;done(picked.map(x=>x.w).join(" ")===q.ans)}});
+        on(".un",b=>{if(locked)return;bank.push(...picked.splice(b.dataset.k,1));draw()});
+      };draw();
+    }else{
+      $("#body").innerHTML=q.opts.map(o=>`<button class="opt ans">${esc(o)}</button>`).join("");
+      let answered=false;
+      on(".ans",b=>{if(answered)return;answered=true;const ok=b.textContent===q.ans;b.classList.add(ok?"ok":"bad");
+        document.querySelectorAll(".ans").forEach(x=>{if(x.textContent===q.ans)x.classList.add("ok")});done(ok)});
+    }
+  }
+  show();
+};
+
+/* ---------- Kelime kartları ---------- */
+const GAPS=[0,1,3,7,14,30];
+VIEWS.cards=()=>{
+  const due=shuffle(dueCards());
+  const list=()=>`<h2>Tüm kelimelerim (${S.cards.length})</h2>${S.cards.slice().reverse().map(c=>`<div class="card row"><div class="grow"><b>${esc(c.de)}</b><div class="mut">${esc(c.tr)}</div></div><button class="ib play" data-de="${esc(c.de)}">🔊</button><button class="ib del" data-de="${esc(c.de)}" aria-label="Sil">🗑️</button></div>`).join("")}
+    <div class="card"><b>Kendi kelimeni ekle</b><input id="nde" placeholder="Almanca" style="margin:8px 0" autocapitalize="off"><input id="ntr" placeholder="Türkçe"><button class="btn full" id="add">Ekle</button></div>`;
+  const bind=()=>{
+    on(".play",b=>speak(b.dataset.de));
+    on(".del",b=>{if(confirm("Bu kelime silinsin mi?")){S.cards=S.cards.filter(c=>c.de!==b.dataset.de);save();go("cards")}});
+    on("#add",()=>{const d=$("#nde").value.trim(),t=$("#ntr").value.trim();if(!d||!t){toast("İki alanı da doldurun.");return}if(addCard(d,t))go("cards");else toast("Bu kelime zaten var")});
+  };
+  let flipped=false;
+  function show(){
+    const c=due[0];
+    if(!c){paint(`<h1>Kelime tekrarı</h1><div class="card">${S.cards.length?"🎉 Bugünlük tekrar bitti.":"Henüz kart yok. Bir dersten veya sohbetten kelime ekleyin."}</div>${list()}`);bind();return}
+    paint(`<h1>Kelime tekrarı</h1><div class="mut">${due.length} kart kaldı</div><div class="card flash" id="flip"><b>${esc(flipped?c.de:c.tr)}</b><div class="mut">${flipped?esc(c.tr):"Almancasını söyleyin, sonra dokunun"}</div></div>
+    ${flipped?'<div class="row"><button class="btn sec grow" id="no">🔁 Bilemedim</button><button class="btn grow" id="yes">✅ Bildim</button></div><button class="btn sec full" id="hear">🔊 Dinle</button>':""}`);
+    on("#flip",()=>{if(!flipped){flipped=true;show();speak(c.de)}else speak(c.de)});
+    on("#hear",()=>speak(c.de));
+    on("#yes",()=>{c.box=Math.min(5,c.box+1);c.due=Date.now()+GAPS[c.box]*864e5-36e5;due.shift();flipped=false;addXP(2);stopSpeak();show()});
+    on("#no",()=>{c.box=0;c.due=Date.now();due.push(due.shift());flipped=false;save();stopSpeak();show()});
+  }
+  show();
+};
+
+/* ---------- Ayarlar ---------- */
+VIEWS.settings=()=>{
+  paint(`<h1>Ayarlar</h1>
+  <div class="card"><label>Adınız<input id="name" value="${esc(S.name)}"></label>
+  <label>Seviye<select id="level">${["A1","A2","B1","B2"].map(x=>`<option ${x===S.level?"selected":""}>${x}</option>`).join("")}</select></label></div>
+  <div class="card"><b>🧠 Gemini (Lena'nın aklı)</b>
+  <input id="gKey" type="password" placeholder="Gemini API anahtarı" value="${esc(S.gKey)}" autocomplete="off" autocapitalize="off">
+  <div class="mut">aistudio.google.com adresinden alınır.</div>
+  <input id="gModel" placeholder="Model (boş bırakın = otomatik)" value="${esc(S.gModel)}" autocapitalize="off" autocorrect="off" style="margin-top:8px">
+  <button class="btn sec full" id="testG">Gemini'yi dene</button></div>
+  <div class="card"><b>🎙️ Ses</b>
+  <select id="voiceMode"><option value="auto" ${S.voiceMode!=="phone"?"selected":""}>ElevenLabs (olmazsa telefon sesi)</option><option value="phone" ${S.voiceMode==="phone"?"selected":""}>Sadece telefon sesi (ücretsiz)</option></select>
+  <input id="eKey" type="password" placeholder="ElevenLabs API anahtarı" value="${esc(S.eKey)}" autocomplete="off" autocapitalize="off" style="margin-top:8px">
+  <button class="btn sec full" id="voices">Kadın seslerini listele</button><div id="vbox" style="margin-top:8px"></div>
+  <input id="eVoice" placeholder="Ses kimliği (Voice ID), boş = otomatik" value="${esc(S.eVoice)}" autocapitalize="off" autocorrect="off" style="margin-top:8px">
+  <label>Konuşma hızı<select id="rate">${[[0.75,"Yavaş"],[0.9,"Biraz yavaş"],[1,"Normal"]].map(x=>`<option value="${x[0]}" ${Number(S.rate)===x[0]?"selected":""}>${x[1]}</option>`).join("")}</select></label>
+  <button class="btn full" id="testV">🔊 Sesi dene</button></div>
+  <div class="card"><label class="row"><input type="checkbox" id="big" style="width:24px;height:24px" ${S.big?"checked":""}><span>Büyük yazı</span></label></div>
+  <p class="mut">Anahtarlar yalnızca bu telefonda saklanır; Google ve ElevenLabs'e istek yaparken kullanılır. Ücretsiz Gemini planında yazılanlar Google tarafından ürün geliştirmede kullanılabilir.</p>
+  <button class="btn sec full" id="wipe">Her şeyi sıfırla</button>`);
+  const keep=()=>{
+    const oldKey=S.eKey;
+    for(const f of["name","level","gKey","eKey","eVoice","gModel","voiceMode"])S[f]=$("#"+f).value.trim();
+    S.rate=Number($("#rate").value);S.big=$("#big").checked;
+    if(oldKey!==S.eKey){voiceList=[];ttsCache.clear()}
+    elevenOff=false;levelTab=null;document.documentElement.classList.toggle("big",S.big);save();
+  };
+  document.querySelectorAll("#app input,#app select").forEach(el=>{if(el.id!=="vsel")el.onchange=keep});
+  on("#testG",async b=>{keep();b.disabled=true;try{const r=await gemini("Antworte kurz.",[{role:"user",parts:[{text:"Sag Hallo."}]}],obj({reply:T}));toast("✅ Gemini çalışıyor: "+r.reply)}catch(e){toast(e.message,8000)}b.disabled=false});
+  on("#testV",()=>{keep();speak("Hallo! Ich bin Lena. Schön, dich kennenzulernen.")});
+  on("#voices",async b=>{
+    keep();if(!S.eKey){toast("Önce ElevenLabs anahtarını girin.");return}
+    b.disabled=true;
+    try{
+      const v=await loadVoices();
+      if(!v.length)toast("Hesabınızda kadın sesi bulunamadı. ElevenLabs'te bir ses ekleyip kimliğini yapıştırın.",8000);
+      else{
+        $("#vbox").innerHTML=`<select id="vsel"><option value="">Ses seçin (${v.length})</option>${v.map(x=>`<option value="${esc(x.voice_id)}" ${x.voice_id===S.eVoice?"selected":""}>${esc(x.name)}</option>`).join("")}</select>`;
+        $("#vsel").onchange=e=>{$("#eVoice").value=e.target.value;keep();speak("Hallo! So klingt meine Stimme.")};
+      }
+    }catch(e){toast(e.message,8000)}
+    b.disabled=false;
+  });
+  on("#wipe",()=>{if(confirm("Anahtarlar, puanlar ve kelimeler silinsin mi?")){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}});
+};
+
+document.documentElement.classList.toggle("big",S.big);
+go("home");
+</script>
+</body>
+</html>
