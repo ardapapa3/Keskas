@@ -12,62 +12,93 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--bg:#f7f3ff;--card:#fff;--ink:#241b3d;--mut:#6d6488;--pri:#6c47d9;--pri2:#ede7ff;--ok:#1d8a5b;--okbg:#e3f6ec;--bad:#c03a4b;--badbg:#fde8eb;--line:#e6dff5}
+:root{--bg:#f6f2ff;--card:#fff;--ink:#241b3d;--mut:#6d6488;--pri:#7c4dff;--prid:#5a35d1;--pri2:#ece6ff;--ok:#1d8a5b;--okbg:#def7ea;--bad:#d03d52;--badbg:#fde8eb;--line:#e4dbfa;--pink:#ff5f8d;--pinkd:#d63d6c;--gold:#ffc233;--goldd:#e09b00;--mint:#2bd0a0;--mintd:#14a37a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{font-size:17px}
-html.big{font-size:20px}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
-#app{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 92px)}
-h1{font-size:1.45rem;margin:.2em 0 .6em}h2{font-size:1.1rem;margin:1.2em 0 .5em}
+html{font-size:17px}html.big{font-size:20px}
+body{margin:0;font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:linear-gradient(#e7ddff,#f6f2ff 260px);background-attachment:fixed;color:var(--ink);line-height:1.45}
+#app{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 112px)}
+h1{font-size:1.5rem;margin:.2em 0 .6em;font-weight:800}h2{font-size:1.1rem;margin:1.2em 0 .5em;font-weight:800}
 button,input,select{font:inherit;color:inherit}
-input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:max(16px,1rem)}
-.btn{border:0;border-radius:14px;padding:12px 16px;background:var(--pri);color:#fff;font-weight:600;cursor:pointer;min-height:46px}
-.btn.sec{background:var(--pri2);color:var(--pri)}
-.btn.full{width:100%;margin-top:8px}
+input,select{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:16px;background:#fff;font-size:max(16px,1rem)}
+input:focus,select:focus{outline:0;border-color:var(--pri)}
+.btn{border:0;border-radius:18px;padding:13px 18px;background:var(--pri);color:#fff;font-weight:800;cursor:pointer;min-height:50px;box-shadow:0 5px 0 var(--prid);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--prid)}
+.btn.sec{background:#fff;color:var(--pri);box-shadow:0 5px 0 var(--line);border:2px solid var(--line)}
+.btn.sec:active{box-shadow:0 1px 0 var(--line)}
+.btn.pink{background:var(--pink);box-shadow:0 5px 0 var(--pinkd)}.btn.pink:active{box-shadow:0 1px 0 var(--pinkd)}
+.btn.mint{background:var(--mint);box-shadow:0 5px 0 var(--mintd)}.btn.mint:active{box-shadow:0 1px 0 var(--mintd)}
+.btn.full{width:100%;margin-top:10px}
 .btn:disabled{opacity:.5}
-.ib{border:0;background:var(--pri2);color:var(--pri);border-radius:12px;min-width:44px;min-height:44px;padding:6px 10px;cursor:pointer;font-weight:600}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.ib{border:0;background:var(--pri2);color:var(--pri);border-radius:14px;min-width:44px;min-height:44px;padding:6px 12px;cursor:pointer;font-weight:700}
+.card{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:22px;padding:14px;margin-bottom:12px}
 .row{display:flex;gap:8px;align-items:center}.row>.grow{flex:1;min-width:0}
 .wrap{display:flex;flex-wrap:wrap;gap:8px}
 .mut{color:var(--mut);font-size:.88rem}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:left;cursor:pointer;min-height:96px}
-.tile b{display:block}.tile .e{font-size:1.6rem}
-.bar{height:10px;background:var(--pri2);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 4px calc(env(safe-area-inset-bottom) + 6px);z-index:5}
-nav button{flex:1;border:0;background:none;color:var(--mut);font-size:.72rem;padding:4px 0;cursor:pointer}
+.bar{height:12px;background:var(--pri2);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--pink));border-radius:9px}
+nav{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);max-width:616px;margin:auto;background:#fff;border-radius:28px;display:flex;padding:6px;z-index:5;box-shadow:0 5px 0 var(--line),0 12px 30px rgba(80,50,160,.2)}
+nav button{flex:1;border:0;background:none;color:var(--mut);font-size:.72rem;padding:6px 0;cursor:pointer;border-radius:20px;font-weight:700}
 nav button span{display:block;font-size:1.4rem}
-nav button.on{color:var(--pri);font-weight:700}
-.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px;margin-bottom:8px;cursor:pointer}
+nav button.on{color:var(--pri);background:var(--pri2)}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);border-bottom-width:5px;background:#fff;border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer}
+.opt:active{transform:translateY(3px);border-bottom-width:2px}
 .opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg)}
-.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 14px;cursor:pointer;text-align:left}
-.msg{max-width:88%;padding:11px 13px;border-radius:18px;margin-bottom:8px;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.me{margin-left:auto;background:var(--pri);color:#fff;border-bottom-right-radius:5px}
-.msg.ai{background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
-.fix{background:#fff7df;border:1px solid #f0dc9a;border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:.92rem}
-.composer{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 70px);background:var(--bg);padding:8px 0}
-.mic{width:56px;height:56px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:1.5rem;flex:none;cursor:pointer}
+.chip{border:2px solid var(--line);border-bottom-width:4px;background:#fff;border-radius:99px;padding:9px 15px;cursor:pointer;text-align:left}
+.msg{max-width:88%;padding:12px 14px;border-radius:22px;margin-bottom:9px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{margin-left:auto;background:var(--pri);color:#fff;border-bottom-right-radius:6px;box-shadow:0 3px 0 var(--prid)}
+.msg.ai{background:#fff;border:2px solid var(--line);border-bottom-left-radius:6px}
+.fix{background:#fff6d8;border:2px solid #f3dc8c;border-radius:16px;padding:10px 12px;margin-bottom:8px;font-size:.92rem}
+.composer{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 84px);background:linear-gradient(transparent,var(--bg) 25%);padding:12px 0 6px}
+.mic{width:58px;height:58px;border-radius:50%;border:0;background:var(--pink);color:#fff;font-size:1.5rem;flex:none;cursor:pointer;box-shadow:0 5px 0 var(--pinkd)}
+.mic:active{transform:translateY(4px);box-shadow:0 1px 0 var(--pinkd)}
 .mic.rec{background:var(--bad);animation:pulse 1s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(192,58,75,.2)}}
-#toast{position:fixed;left:14px;right:14px;top:calc(env(safe-area-inset-top) + 10px);max-width:610px;margin:auto;background:#241b3d;color:#fff;border-radius:14px;padding:12px 14px;z-index:20;display:none}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(208,61,82,.22)}}
+#toast{position:fixed;left:14px;right:14px;top:calc(env(safe-area-inset-top) + 10px);max-width:610px;margin:auto;background:#241b3d;color:#fff;border-radius:18px;padding:12px 14px;z-index:20;display:none}
 .flash{min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:1.6rem;cursor:pointer}
-.avatar{display:block;margin:0 auto;width:200px;height:200px}
-.avatar.sm{width:170px;height:170px}
-.stage{position:sticky;top:0;z-index:3;background:var(--bg);padding:env(safe-area-inset-top) 0 4px}
+/* karakter */
+.avwrap{position:relative;width:200px;height:222px;margin:0 auto;border-radius:34px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#f4eeff,#c4b2ff 62%,#8fe3e8);box-shadow:0 6px 0 #b7a3f5}
+.avwrap.sm{width:150px;height:166px;border-radius:28px}
+.avwrap canvas{position:absolute;inset:0;display:block}
+.avwrap .avatar{position:absolute;inset:8% 6%;width:88%;height:auto}
+.avwrap.on3d .avatar{display:none}
 .avatar .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.08)}}
-.avatar .ring{transform-origin:150px 150px;animation:spin 18s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.avatar.listening .ring{stroke:#e0526a;animation-duration:3s}
-.avatar.thinking .ring{animation-duration:1.4s}
-.status{text-align:center;min-height:1.4em}
-@media (prefers-reduced-motion:reduce){.avatar .ring,.avatar .eyes{animation:none!important}}
-</style>
+.avatar .ring{display:none}
+.stage{position:sticky;top:0;z-index:3;background:linear-gradient(var(--bg) 85%,transparent);padding:env(safe-area-inset-top) 0 6px}
+.status{text-align:center;min-height:1.4em;margin-top:6px}
+/* ana sayfa */
+.topbar{display:flex;gap:8px;margin-bottom:10px}
+.pill{background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:7px 12px;font-weight:800;white-space:nowrap}
+.pill.goal{flex:1;position:relative;overflow:hidden}
+.pill.goal i{position:absolute;left:0;bottom:0;height:5px;background:var(--mint);border-radius:5px}
+.hero{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.hero .avwrap{margin:0;flex:none}
+.bubble{flex:1;text-align:left;border:2px solid var(--line);border-bottom-width:5px;background:#fff;border-radius:22px 22px 22px 6px;padding:12px 14px;cursor:pointer}
+.bubble small{display:block;color:var(--mut);margin-top:3px}
+.banner{display:flex;align-items:center;gap:10px;margin:22px 0 4px;padding:12px 16px;border-radius:20px;background:linear-gradient(100deg,var(--pri),#a56bff);color:#fff;font-weight:800;box-shadow:0 5px 0 var(--prid)}
+.banner.b2{background:linear-gradient(100deg,#ff6b95,#ff9a62);box-shadow:0 5px 0 var(--pinkd)}
+.banner.b3{background:linear-gradient(100deg,#13b98f,#37d4c8);box-shadow:0 5px 0 var(--mintd)}
+.banner small{margin-left:auto;font-weight:600;opacity:.9}
+.path{display:flex;flex-direction:column;align-items:center;padding:6px 0}
+.node{position:relative;width:84px;margin:6px 0 4px;text-align:center;background:none;border:0;cursor:pointer;transform:translateX(var(--dx))}
+.node .disc{display:flex;align-items:center;justify-content:center;width:78px;height:78px;margin:0 auto;border-radius:50%;font-size:2rem;background:var(--pri2);border:3px solid #fff;box-shadow:0 0 0 3px var(--line),0 7px 0 3px #cfc3f3}
+.node:active .disc{transform:translateY(5px);box-shadow:0 0 0 3px var(--line),0 2px 0 3px #cfc3f3}
+.node.done .disc{background:var(--gold);box-shadow:0 0 0 3px #ffe29a,0 7px 0 3px var(--goldd)}
+.node.cur .disc{background:var(--pri);box-shadow:0 0 0 3px #cbb8ff,0 7px 0 3px var(--prid);animation:glow 1.8s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 10px rgba(124,77,255,.22),0 7px 0 3px var(--prid)}}
+.node .tick{position:absolute;right:2px;top:-4px;background:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;font-size:.9rem;box-shadow:0 2px 0 var(--line)}
+.node .go{position:absolute;left:50%;top:-30px;transform:translateX(-50%);background:#fff;color:var(--pri);font-weight:800;font-size:.78rem;border:2px solid var(--line);border-radius:12px;padding:2px 10px;animation:hop 1.2s infinite}
+@keyframes hop{50%{transform:translate(-50%,-5px)}}
+.node .lbl{display:block;font-size:.78rem;font-weight:700;margin-top:10px;width:130px;margin-left:-23px;line-height:1.15}
+.quick{display:flex;gap:10px;margin-bottom:6px}.quick .btn{flex:1;padding:12px 8px}
+@media (prefers-reduced-motion:reduce){.avatar .eyes,.node .go,.node.cur .disc{animation:none}}
+</style></style>
 </head>
 <body>
 <div id="toast" role="status"></div>
 <main id="app"></main>
 <nav id="nav"></nav>
+<script src="avatar3d.js" defer></script>
 <script>
 "use strict";
 /* ================= DERS İÇERİĞİ ================= */
@@ -178,7 +209,7 @@ L("b1-3","B1","🗣️","Fikir belirtme",
 
 /* ================= DURUM ================= */
 const KEY="lena-almanca-v1";
-const DEF={name:"",level:"A1",gKey:"",eKey:"",eVoice:"",voiceMode:"auto",rate:0.9,showTr:true,big:false,gModel:"",xp:0,days:{},streakDay:"",streak:0,cards:[],done:{},custom:[],chat:[]};
+const DEF={name:"",level:"A1",gKey:"",eKey:"",eVoice:"",voiceMode:"auto",rate:0.9,showTr:true,big:false,gModel:"",talk:"de",voiceName:"",xp:0,days:{},streakDay:"",streak:0,cards:[],done:{},custom:[],chat:[]};
 let S={...DEF};
 try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
 let storageWarned=false;
@@ -203,7 +234,10 @@ function addCard(de,tr){if(!de||!tr)return false;if(S.cards.some(c=>c.de.toLower
 const dueCards=()=>S.cards.filter(c=>c.due<=Date.now());
 
 /* ================= KARAKTER ================= */
-function avatar(cls=""){return `<svg class="avatar ${cls}" viewBox="0 0 300 300" role="img" aria-label="Lena">
+function avatar(cls=""){return `<div class="avwrap ${cls}">${avatarSvg(cls)}</div>`}
+function mountAvatar(){const el=document.querySelector(".avwrap");if(el&&window.avatar3d)window.avatar3d.attach(el)}
+window.addEventListener("avatar3d-ready",mountAvatar);
+function avatarSvg(cls=""){return `<svg class="avatar ${cls}" viewBox="0 0 300 300" role="img" aria-label="Lena">
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9a6ff"/><stop offset="1" stop-color="#8fe3e8"/></linearGradient>
 <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3b2a"/><stop offset="1" stop-color="#3f2119"/></linearGradient>
 <clipPath id="clip"><circle cx="150" cy="150" r="136"/></clipPath></defs>
@@ -228,7 +262,7 @@ function avatar(cls=""){return `<svg class="avatar ${cls}" viewBox="0 0 300 300"
 </g></g></svg>`}
 let mood="";
 function setMood(m){mood=m;document.querySelectorAll(".avatar").forEach(a=>{a.classList.remove("speaking","listening","thinking");if(m)a.classList.add(m)});
-  const s=$("#status");if(s)s.textContent={speaking:"Lena konuşuyor…",listening:"Sizi dinliyorum… bitince tekrar dokunun",thinking:"Lena düşünüyor…"}[m]||""}
+  const s=$("#status");if(s)s.textContent={speaking:"Lena konuşuyor…",listening:"Dinliyorum… susunca kendiliğinden gönderirim",thinking:"Lena düşünüyor…"}[m]||""}
 
 /* ================= YÜZ VE DUDAK ANİMASYONU ================= */
 let lip=null; /* {times:[[saniye,harf]], clock:()=>saniye} */
@@ -281,6 +315,7 @@ function animate(now){
   }else if(mood==="listening"){rot=4+Math.sin(t*1.5);brow=-3;gx=0}
   else if(mood==="thinking"){rot=-4;gx=4;gy=-4;brow=-5}
   if(calm.matches){rot=0;x=0;y=0}
+  if(window.faceState)Object.assign(window.faceState,{o:mouthO,w:mouthW,rot,x,y,brow,gx,gy,mood});
   a.querySelector(".head").setAttribute("transform",`translate(${x} ${y}) rotate(${rot} 150 200)`);
   a.querySelector(".brows").setAttribute("transform",`translate(0 ${brow})`);
   a.querySelector(".pupils").setAttribute("transform",`translate(${gx} ${gy})`);
@@ -289,117 +324,72 @@ function animate(now){
 requestAnimationFrame(animate);
 
 /* ================= SES ÇIKIŞI ================= */
-const player=new Audio();
-let unlocked=false,speakSeq=0,voiceList=[],elevenOff=false;
-const ttsCache=new Map();
-const SILENT="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==";
-function unlockAudio(){ /* iOS: ses yalnızca bir dokunuştan sonra çalabilir */
-  if(unlocked)return;unlocked=true;
-  player.src=SILENT;player.play().catch(()=>{unlocked=false});
-  if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}
+let unlocked=false,speakSeq=0;
+function unlockAudio(){ /* iOS: ses yalnızca bir dokunuştan sonra başlayabilir */
+  if(unlocked||!window.speechSynthesis)return;unlocked=true;
+  const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u);
 }
-document.addEventListener("click",unlockAudio,true);
+document.addEventListener("click",unlockAudio,true);document.addEventListener("touchend",unlockAudio,true);
 if(window.speechSynthesis)speechSynthesis.getVoices();
-function stopSpeak(){speakSeq++;lip=null;player.onended=player.onerror=player.onpause=null;player.pause();if(window.speechSynthesis)speechSynthesis.cancel();if(mood==="speaking")setMood("")}
-async function speak(text,slow=false,lang="de"){
-  stopSpeak();const seq=speakSeq;if(!text)return;
-  const rate=slow?0.65:Number(S.rate)||1;
-  if(S.voiceMode!=="phone"&&S.eKey&&!elevenOff){
-    try{
-      const a=await elevenAudio(text,lang);if(seq!==speakSeq)return;
-      player.src=a.url;player.defaultPlaybackRate=rate;player.playbackRate=rate;
-      const end=()=>{if(seq===speakSeq){lip=null;setMood("")}};
-      player.onended=player.onerror=player.onpause=end;
-      lip={times:a.times||evenTimes(text,text.length/CPS),clock:()=>player.currentTime};
-      await player.play();if(seq===speakSeq&&!player.paused)setMood("speaking");return;
-    }catch(e){
-      if(seq!==speakSeq)return;
-      if(e.name==="NotAllowedError"){toast("Sesi duymak için 🔊 düğmesine dokunun.");return}
-      if(e.fatal)elevenOff=true;
-      toast("ElevenLabs sesi çalışmadı, telefon sesi kullanılıyor. "+e.message,7000);
-    }
-  }
-  phoneSpeak(text,rate,seq,lang);
-}
+function stopSpeak(){speakSeq++;lip=null;if(window.speechSynthesis)speechSynthesis.cancel();if(mood==="speaking")setMood("")}
+const MALE=/markus|yannick|reed|rocko|eddy|grandpa|stefan|conrad|daniel|thomas|martin/i;
+const FEMALE_DE=["Helena","Anna","Petra","Marlene","Vicki","Katja","Hedda","Sandy","Shelley","Flo","Google Deutsch"];
+function voicesFor(lang){return(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(x=>new RegExp("^"+lang+"([-_]|$)","i").test(x.lang))}
 function phoneVoice(lang){
-  const v=speechSynthesis.getVoices().filter(x=>new RegExp("^"+lang+"([-_]|$)","i").test(x.lang));
-  const names=lang==="tr"?["Yelda","Google Türkçe"]:["Anna","Helena","Petra","Katja","Marlene","Vicki","Sandy","Shelley","Flo","Google Deutsch"];
-  for(const n of names){const hit=v.find(x=>x.name.includes(n));if(hit)return hit}
-  return v[0];
+  const v=voicesFor(lang);
+  if(lang==="de"&&S.voiceName){const hit=v.find(x=>x.voiceURI===S.voiceName||x.name===S.voiceName);if(hit)return hit}
+  const names=lang==="tr"?["Yelda","Google Türkçe"]:FEMALE_DE;
+  const score=x=>{let n=names.findIndex(k=>x.name.includes(k));n=n<0?50:n;if(MALE.test(x.name))n+=100;if(/premium|enhanced|gelişmiş|erweitert/i.test(x.name))n-=20;return n};
+  return v.slice().sort((a,b)=>score(a)-score(b))[0];
 }
-function phoneSpeak(text,rate,seq,lang){
-  if(!window.speechSynthesis){toast("Bu cihazda telefon sesi yok.");return}
-  const u=new SpeechSynthesisUtterance(text);u.lang=lang==="tr"?"tr-TR":"de-DE";const v=phoneVoice(lang);if(v)u.voice=v;u.rate=rate;u.pitch=1.05;
-  const times=evenTimes(text,text.length/CPS);let base=0,started=0;
-  u.onstart=()=>{if(seq!==speakSeq)return;started=performance.now();lip={times,clock:()=>base+(performance.now()-started)/1000*rate};setMood("speaking")};
-  /* destekleyen cihazlarda her kelimede yeniden eşitle */
-  u.onboundary=e=>{if(seq===speakSeq&&started&&times[e.charIndex]){base=times[e.charIndex][0];started=performance.now()}};
-  u.onend=u.onerror=()=>{if(seq===speakSeq){lip=null;setMood("")}};
-  speechSynthesis.speak(u);
-}
-async function elevenFetch(path,opt={}){
-  const r=await fetch("https://api.elevenlabs.io"+path,{...opt,headers:{"xi-api-key":S.eKey,...(opt.headers||{})}});
-  if(!r.ok){
-    let d="";try{const j=await r.json();d=j.detail?.message||j.detail?.status||(typeof j.detail==="string"?j.detail:"")}catch(e){}
-    const err=new Error(r.status===401?"Anahtar veya izinler hatalı / kredi bitmiş olabilir. "+d:r.status===402?"Bu ses ücretli plan istiyor. "+d:"Hata "+r.status+" "+d);
-    err.status=r.status;err.fatal=[401,402,403].includes(r.status);throw err;
-  }
-  return r;
-}
-async function loadVoices(){const j=await(await elevenFetch("/v2/voices?page_size=100")).json();voiceList=(j.voices||[]).filter(v=>(v.labels?.gender||"").toLowerCase()==="female");return voiceList}
-const TALIA="OZ0L6eISlOejga3XjDFt"; /* ElevenLabs'in önerdiği sıcak kadın sesi */
-async function pickVoice(){
-  if(S.eVoice)return S.eVoice;
-  try{
-    const list=await loadVoices();
-    const de=list.find(v=>(v.verified_languages||[]).some(l=>l.language==="de"));
-    /* "professional" = kütüphane sesi (ücretsiz planda API ile çalışmaz), sona bırak */
-    const own=list.filter(v=>v.category!=="professional");
-    const v=own.find(x=>x===de)||own[0]||de||list[0];if(v){S.eVoice=v.voice_id;save();return v.voice_id}
-  }catch(e){/* anahtarda ses listeleme izni olmayabilir */}
-  return TALIA;
-}
-async function elevenAudio(text,lang){
-  const voice=await pickVoice(),k=voice+"|"+lang+"|"+text;
-  if(ttsCache.has(k))return ttsCache.get(k);
-  const j=await(await elevenFetch("/v1/text-to-speech/"+encodeURIComponent(voice)+"/with-timestamps?output_format=mp3_44100_128",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,model_id:"eleven_flash_v2_5",language_code:lang})})).json();
-  const bytes=Uint8Array.from(atob(j.audio_base64),c=>c.charCodeAt(0));
-  const al=j.alignment||j.normalized_alignment;
-  const a={url:URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"})),times:al?al.characters.map((c,i)=>[al.character_start_times_seconds[i],c]):null};
-  ttsCache.set(k,a);
-  if(ttsCache.size>60){const first=ttsCache.keys().next().value;URL.revokeObjectURL(ttsCache.get(first).url);ttsCache.delete(first)}
-  return a;
+function speak(text,slow=false,lang="de"){
+  stopSpeak();const seq=speakSeq;if(!text)return;
+  if(!window.speechSynthesis){toast("Bu cihazda ses yok.");return}
+  const rate=slow?0.65:Number(S.rate)||0.9,v=phoneVoice(lang),male=v&&MALE.test(v.name);
+  const parts=(text.match(/[^.!?…]+[.!?…]*\s*/g)||[text]).map(x=>x.trim()).filter(Boolean);
+  parts.forEach((t,idx)=>{
+    const u=new SpeechSynthesisUtterance(t);u.lang=lang==="tr"?"tr-TR":"de-DE";if(v)u.voice=v;u.rate=rate;u.pitch=male?1.22:1.05;
+    const times=evenTimes(t,t.length/CPS);let base=0,started=0;
+    u.onstart=()=>{if(seq!==speakSeq)return;started=performance.now();base=0;lip={times,clock:()=>base+(performance.now()-started)/1000*rate};setMood("speaking")};
+    u.onboundary=e=>{if(seq===speakSeq&&started&&times[e.charIndex]){base=times[e.charIndex][0];started=performance.now()}};
+    u.onend=u.onerror=()=>{if(seq===speakSeq&&idx===parts.length-1){lip=null;setMood("")}};
+    speechSynthesis.speak(u);
+  });
 }
 
 /* ================= GEMINI ================= */
-const MODELS=["gemini-3.8-flash","gemini-3.5-flash-lite","gemini-flash-latest"];
+const MODELS=["gemini-3.5-flash-lite","gemini-3.8-flash","gemini-flash-latest"];
 const T={type:"STRING"};
-const obj=(p)=>({type:"OBJECT",properties:p,required:Object.keys(p)});
+const obj=(p)=>({type:"OBJECT",properties:p,propertyOrdering:Object.keys(p),required:Object.keys(p)});
 const arr=(items)=>({type:"ARRAY",items});
 const PAIR=obj({de:T,tr:T});
-async function gemini(system,contents,schema){
+const thinkBad=new Set();
+async function gemini(system,contents,schema,max=1500){
   if(!S.gKey)throw new Error("Önce Ayarlar bölümüne Gemini anahtarını girin.");
   const models=[...new Set([S.gModel,...MODELS].filter(Boolean))];
   let last;
   for(const m of models){
-    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),45000);
-    try{
-      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{
-        method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json","x-goog-api-key":S.gKey},
-        body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents,generationConfig:{responseMimeType:"application/json",responseSchema:schema}})});
-      if(!r.ok){
-        let d="";try{d=(await r.json()).error?.message||""}catch(e){}
-        last=new Error(r.status===429?"Gemini ücretsiz sınırı doldu. Biraz sonra tekrar deneyin.":/api key/i.test(d)||r.status===401||r.status===403?"Gemini anahtarı kabul edilmedi. Ayarlardan kontrol edin.":"Gemini hatası "+r.status+": "+d);
-        if([404,429,500,503,529].includes(r.status))continue;
-        throw last;
-      }
-      const j=await r.json();
-      const txt=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||"").join("").replace(/^```(json)?|```$/g,"").trim();
-      try{return JSON.parse(txt)}catch(e){last=new Error("Lena'nın cevabı okunamadı. Tekrar deneyin.");continue}
-    }catch(e){
-      if(e===last)throw e;
-      last=new Error(e.name==="AbortError"?"Cevap çok gecikti. Tekrar deneyin.":"İnternet bağlantısını kontrol edin.");
-    }finally{clearTimeout(timer)}
+    for(let tries=0;tries<2;tries++){
+      const think=!thinkBad.has(m),ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),25000);
+      try{
+        const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{
+          method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json","x-goog-api-key":S.gKey},
+          body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents,generationConfig:{responseMimeType:"application/json",responseSchema:schema,maxOutputTokens:max,temperature:.7,...(think?{thinkingConfig:{thinkingLevel:"minimal"}}:{})}})});
+        if(!r.ok){
+          let d="";try{d=(await r.json()).error?.message||""}catch(e){}
+          if(r.status===400&&think&&/think/i.test(d)){thinkBad.add(m);continue}
+          last=new Error(r.status===429?"Gemini ücretsiz sınırı doldu. Biraz sonra tekrar deneyin.":/api key/i.test(d)||r.status===401||r.status===403?"Gemini anahtarı kabul edilmedi. Ayarlardan kontrol edin.":"Gemini hatası "+r.status+": "+d);
+          if([404,429,500,503,529].includes(r.status))break;
+          throw last;
+        }
+        const j=await r.json();
+        const txt=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||"").join("").replace(/^```(json)?|```$/g,"").trim();
+        try{return JSON.parse(txt)}catch(e){last=new Error("Lena'nın cevabı okunamadı. Tekrar deneyin.");break}
+      }catch(e){
+        if(e===last)throw e;
+        last=new Error(e.name==="AbortError"?"Cevap çok gecikti. Tekrar deneyin.":"İnternet bağlantısını kontrol edin.");break;
+      }finally{clearTimeout(timer)}
+    }
   }
   throw last;
 }
@@ -415,14 +405,21 @@ async function startRec(onDone){
   const chunks=[],mr=new MediaRecorder(stream),me={mr,cancel:false};
   mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   mr.onstop=async()=>{
-    clearTimeout(me.timer);stream.getTracks().forEach(t=>t.stop());if(rec===me)rec=null;
+    clearTimeout(me.timer);clearInterval(me.vad);try{me.ac&&me.ac.close()}catch(e){}stream.getTracks().forEach(t=>t.stop());if(rec===me)rec=null;
     document.querySelectorAll(".rec").forEach(b=>b.classList.remove("rec"));setMood("");
     if(me.cancel)return;
     const blob=new Blob(chunks,{type:mr.mimeType||"audio/mp4"});
     if(blob.size<1500){toast("Ses duyulmadı, tekrar deneyin.");return}
     try{onDone(await toPart(blob))}catch(e){toast("Ses işlenemedi, tekrar deneyin.")}
   };
-  mr.start();rec=me;me.timer=setTimeout(()=>stopRec(),45000);setMood("listening");return true;
+  mr.start();rec=me;me.timer=setTimeout(()=>stopRec(),40000);setMood("listening");
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(stream).connect(an);
+    const buf=new Uint8Array(an.fftSize),t0=performance.now();let heard=false,lastLoud=0;me.ac=ac;
+    me.vad=setInterval(()=>{an.getByteTimeDomainData(buf);let mx=0;for(const v of buf)mx=Math.max(mx,Math.abs(v-128));const n=performance.now();
+      if(mx>14){heard=true;lastLoud=n}else if(heard&&n-lastLoud>1300&&n-t0>1200)stopRec()},100);
+  }catch(e){}
+  return true;
 }
 function stopRec(cancel=false){if(rec){rec.cancel=cancel;if(rec.mr.state!=="inactive")rec.mr.stop()}}
 const b64=blob=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(",")[1]);f.onerror=rej;f.readAsDataURL(blob)});
@@ -444,60 +441,67 @@ async function toPart(blob){ /* mümkünse 16 kHz WAV'a çevir */
 
 /* ================= EKRAN YÖNETİMİ ================= */
 let view="home",viewSeq=0;
-const NAV=[["home","🏠","Ana"],["chat","💬","Konuş"],["lessons","📚","Dersler"],["cards","🗂️","Kelimeler"],["settings","⚙️","Ayarlar"]];
+const NAV=[["home","🗺️","Öğren"],["chat","💬","Lena"],["cards","🗂️","Kelime"],["settings","⚙️","Ayarlar"]];
 function go(v,arg){
   stopSpeak();stopRec(true);viewSeq++;view=v;mood="";
-  const tab={lesson:"lessons",quiz:"lessons"}[v]||v;
+  const tab={lesson:"home",quiz:"home",lessons:"home"}[v]||v;
   $("#nav").innerHTML=NAV.map(n=>`<button data-go="${n[0]}" class="${tab===n[0]?"on":""}"><span>${n[1]}</span>${n[2]}</button>`).join("");
   $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.go));
   VIEWS[v](arg);window.scrollTo(0,0);
 }
-function paint(html){$("#app").innerHTML=html}
+function paint(html){$("#app").innerHTML=html;mountAvatar()}
 function on(sel,fn){document.querySelectorAll(sel).forEach(el=>el.onclick=()=>fn(el))}
 const VIEWS={};
 
 /* ---------- Ana sayfa ---------- */
 const TIPS=[["Übung macht den Meister.","Pratik ustalaştırır."],["Aller Anfang ist schwer.","Her başlangıç zordur."],["Du schaffst das!","Bunu başaracaksın!"],["Schritt für Schritt.","Adım adım."],["Es ist nie zu spät.","Hiçbir zaman geç değil."]];
+const LV_NAME={A1:"Başlangıç",A2:"Temel",B1:"Orta"};
 VIEWS.home=()=>{
   const today=S.days[dayStr()]||0,tip=TIPS[new Date().getDate()%TIPS.length];
-  const next=allLessons().find(l=>l.level===S.level&&!S.done[l.id])||allLessons().find(l=>!S.done[l.id])||LESSONS[0];
-  paint(`${avatar()}<h1 style="text-align:center">Hallo${S.name?" "+esc(S.name):""}! 👋</h1>
-  <div class="card row"><div class="grow"><b>${esc(tip[0])}</b><div class="mut">${esc(tip[1])}</div></div><button class="ib" id="tip" aria-label="Dinle">🔊</button></div>
+  const cur=LESSONS.find(l=>!S.done[l.id])||LESSONS[LESSONS.length-1];
+  let i=0,path="";
+  for(const lv of["A1","A2","B1"]){
+    const ls=LESSONS.filter(l=>l.level===lv),dn=ls.filter(l=>S.done[l.id]).length;
+    path+=`<div class="banner ${lv==="A2"?"b2":lv==="B1"?"b3":""}">${lv} · ${LV_NAME[lv]}<small>${dn}/${ls.length}</small></div><div class="path">`;
+    for(const l of ls){
+      const dx=Math.round(Math.sin(i*1.05)*62),st=S.done[l.id]?"done":l.id===cur.id?"cur":"";i++;
+      path+=`<button class="node ${st}" style="--dx:${dx}px" data-id="${esc(l.id)}">${st==="cur"?'<span class="go">BAŞLA</span>':""}<span class="disc">${esc(l.icon)}</span>${st==="done"?'<span class="tick">✓</span>':""}<span class="lbl">${esc(l.title)}</span></button>`;
+    }
+    path+="</div>";
+  }
+  paint(`<div class="topbar"><div class="pill">🔥 ${streakNow()}</div><div class="pill">💎 ${S.xp}</div><div class="pill goal">🎯 ${Math.min(today,50)}/50<i style="width:${Math.min(100,today*2)}%"></i></div></div>
+  <div class="hero">${avatar("sm")}<button class="bubble" id="tip"><b>Hallo${S.name?" "+esc(S.name):""}! 👋</b><br>${esc(tip[0])}<small>${esc(tip[1])} 🔊</small></button></div>
   ${!S.gKey?`<div class="fix">Lena ile sohbet için Ayarlar'a Gemini anahtarını girin. Dersler anahtarsız da çalışır.<button class="btn full" data-v="settings">Ayarlara git</button></div>`:""}
-  <div class="card"><div class="row"><b class="grow">Günlük hedef</b><span>${Math.min(today,50)}/50 puan</span></div><div class="bar" style="margin:8px 0"><i style="width:${Math.min(100,today*2)}%"></i></div>
-  <div class="mut">🔥 ${streakNow()} gün üst üste · ⭐ ${S.xp} toplam puan · 🗂️ ${S.cards.length} kelime</div></div>
-  <div class="grid">
-   <button class="tile" data-v="chat"><span class="e">💬</span><b>Lena ile konuş</b><span class="mut">Almanca ve her konuda yardım</span></button>
-   <button class="tile" id="next"><span class="e">${esc(next.icon)}</span><b>Sıradaki ders</b><span class="mut">${esc(next.title)}</span></button>
-   <button class="tile" data-v="cards"><span class="e">🗂️</span><b>Tekrar</b><span class="mut">${dueCards().length} kart bekliyor</span></button>
-   <button class="tile" data-v="lessons"><span class="e">📚</span><b>Tüm dersler</b><span class="mut">${Object.keys(S.done).length}/${allLessons().length} tamamlandı</span></button>
-  </div>`);
-  on("[data-v]",b=>go(b.dataset.v));on("#next",()=>go("lesson",next.id));on("#tip",()=>speak(tip[0]));
+  <div class="quick"><button class="btn" data-v="chat">💬 Lena ile konuş</button><button class="btn pink" data-v="cards">🗂️ ${dueCards().length} kart</button></div>
+  <button class="btn sec full" id="mine">✨ Kendi dersini oluştur / benim derslerim (${S.custom.length})</button>
+  ${path}`);
+  on("[data-v]",b=>go(b.dataset.v));on(".node",b=>go("lesson",b.dataset.id));on("#tip",()=>speak(tip[0]));
+  on("#mine",()=>{levelTab="Benim";go("lessons")});
+  const c=document.querySelector(".node.cur");if(c)setTimeout(()=>c.scrollIntoView({block:"center",behavior:"smooth"}),350);
 };
 
 /* ---------- Sohbet ---------- */
 let scenario=null,busy=false;
 const TOPICS=["Bugün neler yaptım","Yemek","Ailem","Seyahat","Film ve diziler","Sağlık"];
-const HELPS=["Akşama ne pişirsem?","Telefon kullanmada yardım et","Bir mesaj yazmama yardım et"];
-function chatSystem(){return `Du bist Lena, eine herzliche, geduldige junge Frau (eine KI-Figur) in einer App. Deine Hauptaufgabe und Spezialität: Deutschlehrerin. Außerdem bist du eine hilfsbereite Assistentin für jedes andere Thema (Alltag, Kochen, Technik, Briefe, Gesundheit, Wissen usw.). Deine Nutzerin ist eine erwachsene Frau, Muttersprache Türkisch${S.name?", sie heißt "+S.name:""}. Deutschniveau: ${S.level}. Heutiges Datum: ${dayStr()}.
-
-Wähle für jede Nachricht einen mode:
-1) mode="german": Sie übt Deutsch, schreibt/spricht Deutsch oder fragt etwas über die deutsche Sprache auf Deutsch. reply_de = deine Antwort nur auf Deutsch passend zum Niveau (A1: sehr kurze Sätze), höchstens 3 Sätze, meistens mit einer Frage. reply_tr = türkische Übersetzung.
-2) mode="help": Sie fragt auf Türkisch um Hilfe oder Rat (auch Fragen zur deutschen Grammatik oder "wie sagt man ..."). reply_tr = vollständige, praktische Antwort auf Türkisch, klar und eher kurz (höchstens etwa 120 Wörter, außer sie bittet um Details). Beantworte wirklich ihre Frage und lenke nicht auf Deutschlernen um. reply_de = ein passender kurzer deutscher Satz zum Thema zum Mitlernen, bei "wie sagt man" genau der gesuchte Satz; sonst leer, wenn unpassend (z. B. bei ernsten Sorgen).
-
-Du hast keinen Internetzugriff: Bei aktuellen Dingen (Nachrichten, Preise, Wetter, Kurse) sag ehrlich, dass du es nicht nachsehen kannst. Bei Gesundheit, Recht oder Geld gib nur allgemeine Informationen und empfiehl eine Fachperson; bei einem Notfall zuerst: sofort 112 anrufen. Erfinde nichts. Kein Markdown, keine Emojis (alles wird vorgelesen).
-Weitere Felder: heard = bei Audio wörtlich das Gesagte, sonst leer. correction_de = korrigierte Fassung ihres letzten deutschen Satzes, falls er Fehler hatte, sonst leer. correction_tr = kurze türkische Erklärung, sonst leer. new_words = 0 bis 3 nützliche deutsche Wörter (Nomen mit Artikel), nur wenn passend. suggestions = bis zu 2 mögliche nächste Antworten (de = Text, den sie senden kann; bei mode="help" auf Türkisch, tr dann leer).
-Wenn das Audio unverständlich oder still ist, erfinde nichts, sondern bitte sie, es zu wiederholen.${scenario?"\nHeutige Situation: "+scenario.role:""}`}
+const HELPS=["Akşama ne pişirsem?","Telefonumda yardım et","Bir mesaj yazmama yardım et"];
+function chatSystem(){return `Du bist Lena, eine freundliche junge Deutschlehrerin (KI-Figur) und Alltagshelferin. Nutzerin: erwachsene Türkin${S.name?" ("+S.name+")":""}, Deutschniveau ${S.level}. Datum: ${dayStr()}.
+SPRACHE: ${S.talk==="tr"?'Die Nutzerin möchte, dass du TÜRKISCH sprichst: immer mode="help".':'Antworte IMMER auf Deutsch (mode="german"), auch wenn sie Türkisch spricht oder schreibt. Nur wenn sie ausdrücklich Türkisch verlangt (z. B. "Türkçe anlat", "Türkçe konuş") oder es um Notfall/Ernstes geht: mode="help".'}
+mode="german": reply_de = höchstens 2 kurze Sätze auf Niveau ${S.level} (A1 = sehr einfach), meist mit einer Frage am Ende; reply_tr = türkische Übersetzung. Du hilfst bei jedem Thema (Kochen, Technik, Briefe, Alltag, Wissen), aber in einfachem Deutsch: erst die Kernantwort, dann biete mehr an.
+mode="help": reply_tr = klare, kurze Antwort auf Türkisch (höchstens 80 Wörter); reply_de = passender deutscher Merksatz oder leer.
+Kein Internet: bei Aktuellem ehrlich sagen. Gesundheit/Recht/Geld nur allgemein und Fachperson empfehlen; Notfall: zuerst 112. Erfinde nichts. Kein Markdown, keine Emojis.
+heard = bei Audio das Gesagte wörtlich, sonst "". correction_de/correction_tr = nur wenn ihr letzter deutscher Satz Fehler hatte (tr = kurze türkische Erklärung), sonst "". new_words = 0 bis 2 deutsche Wörter (Nomen mit Artikel). suggestions = 2 kurze mögliche Antworten ${S.talk==="tr"?"auf Türkisch (de = Text, tr = leer)":"auf Deutsch (de) mit türkischer Übersetzung (tr)"}.
+Unverständliches oder stilles Audio: bitte um Wiederholung.${scenario?"\nSituation: "+scenario.role:""}`}
 const CHAT_SCHEMA=obj({heard:T,mode:{type:"STRING",enum:["german","help"]},reply_de:T,reply_tr:T,correction_de:T,correction_tr:T,new_words:arr(PAIR),suggestions:arr(PAIR)});
 const sayReply=(m,slow=false)=>m.help?speak(m.tr,slow,"tr"):speak(m.de,slow);
 VIEWS.chat=(arg)=>{
   if(arg){scenario=arg;S.chat=[];save()}
   paint(`<div class="stage">${avatar("sm")}<div class="status mut" id="status" aria-live="polite"></div></div>
-  <div class="row" style="margin-bottom:8px"><span class="grow mut">${scenario?"Konu: "+esc(scenario.title):"Serbest sohbet"} · ${esc(S.level)}</span><button class="ib" id="trt">${S.showTr?"Türkçeyi gizle":"Türkçeyi göster"}</button><button class="ib" id="new">Yeni</button></div>
+  <div class="row" style="margin-bottom:8px"><span class="grow mut">${scenario?esc(scenario.title):"Sohbet"}</span><button class="ib" id="tlang">${S.talk==="tr"?"🇹🇷 Türkçe":"🇩🇪 Almanca"}</button><button class="ib" id="trt">${S.showTr?"Çeviri ✓":"Çeviri ✗"}</button><button class="ib" id="new">Yeni</button></div>
   <div id="log"></div><div id="sugg" class="wrap"></div>
   <div class="composer"><div class="row"><button class="mic" id="mic" aria-label="Konuş">🎤</button><input id="txt" class="grow" placeholder="Her şeyi sorabilirsiniz" autocomplete="off" enterkeyhint="send"><button class="btn" id="send" aria-label="Gönder">➤</button></div></div>`);
   drawLog();
-  on("#trt",b=>{S.showTr=!S.showTr;save();b.textContent=S.showTr?"Türkçeyi gizle":"Türkçeyi göster";drawLog()});
+  on("#trt",b=>{S.showTr=!S.showTr;save();b.textContent=S.showTr?"Çeviri ✓":"Çeviri ✗";drawLog()});
+  on("#tlang",b=>{S.talk=S.talk==="tr"?"de":"tr";save();b.textContent=S.talk==="tr"?"🇹🇷 Türkçe":"🇩🇪 Almanca";toast(S.talk==="tr"?"Lena artık Türkçe konuşacak.":"Lena Almanca konuşacak (Türkçe çevirisiyle).",2500)});
   on("#new",()=>{stopSpeak();stopRec(true);scenario=null;S.chat=[];save();go("chat")});
   const send=()=>{const t=$("#txt").value.trim();if(t&&!busy){$("#txt").value="";ask({text:t})}};
   on("#send",send);$("#txt").onkeydown=e=>{if(e.key==="Enter")send()};
@@ -533,7 +537,7 @@ async function ask({text,audio}){
   if(busy)return;
   if(!S.gKey){toast("Önce Ayarlar bölümüne Gemini anahtarını girin.");return}
   busy=true;stopSpeak();const chat=S.chat;
-  const history=chat.slice(-16).map(m=>({role:m.me?"user":"model",parts:[{text:m.me?m.text:m.help?m.tr+(m.de?" "+m.de:""):m.de}]}));
+  const history=chat.slice(-10).map(m=>({role:m.me?"user":"model",parts:[{text:m.me?m.text:m.help?m.tr+(m.de?" "+m.de:""):m.de}]}));
   while(history.length&&history[0].role==="model")history.shift();
   const mine={me:true,text:audio?"🎤 …":text};chat.push(mine);drawLog();setMood("thinking");
   window.scrollTo(0,document.body.scrollHeight);
@@ -700,39 +704,23 @@ VIEWS.settings=()=>{
   <div class="mut">aistudio.google.com adresinden alınır.</div>
   <input id="gModel" placeholder="Model (boş bırakın = otomatik)" value="${esc(S.gModel)}" autocapitalize="off" autocorrect="off" style="margin-top:8px">
   <button class="btn sec full" id="testG">Gemini'yi dene</button></div>
-  <div class="card"><b>🎙️ Ses</b>
-  <select id="voiceMode"><option value="auto" ${S.voiceMode!=="phone"?"selected":""}>ElevenLabs (olmazsa telefon sesi)</option><option value="phone" ${S.voiceMode==="phone"?"selected":""}>Sadece telefon sesi (ücretsiz)</option></select>
-  <input id="eKey" type="password" placeholder="ElevenLabs API anahtarı" value="${esc(S.eKey)}" autocomplete="off" autocapitalize="off" style="margin-top:8px">
-  <button class="btn sec full" id="voices">Kadın seslerini listele</button><div id="vbox" style="margin-top:8px"></div>
-  <input id="eVoice" placeholder="Ses kimliği (Voice ID), boş = otomatik" value="${esc(S.eVoice)}" autocapitalize="off" autocorrect="off" style="margin-top:8px">
+  <div class="card"><b>🔊 Lena'nın sesi</b>
+  <div class="mut">Telefonun kendi sesi kullanılır: ücretsiz, anahtar gerekmez, anında konuşur.</div>
+  <select id="vsel" style="margin-top:8px"><option value="">Otomatik (kadın sesi)</option>${voicesFor("de").map(x=>`<option value="${esc(x.voiceURI)}" ${x.voiceURI===S.voiceName?"selected":""}>${esc(x.name)}</option>`).join("")}</select>
   <label>Konuşma hızı<select id="rate">${[[0.75,"Yavaş"],[0.9,"Biraz yavaş"],[1,"Normal"]].map(x=>`<option value="${x[0]}" ${Number(S.rate)===x[0]?"selected":""}>${x[1]}</option>`).join("")}</select></label>
-  <button class="btn full" id="testV">🔊 Sesi dene</button></div>
+  <button class="btn full" id="testV">🔊 Sesi dene</button>
+  <div class="mut" style="margin-top:8px">Daha doğal ses için: iPhone Ayarlar → Erişilebilirlik → Okunan İçerik → Sesler → Almanca → Anna veya Helena (Gelişmiş) indirin, sonra buradan seçin.</div></div>
   <div class="card"><label class="row"><input type="checkbox" id="big" style="width:24px;height:24px" ${S.big?"checked":""}><span>Büyük yazı</span></label></div>
-  <p class="mut">Anahtarlar yalnızca bu telefonda saklanır; Google ve ElevenLabs'e istek yaparken kullanılır. Ücretsiz Gemini planında yazılanlar Google tarafından ürün geliştirmede kullanılabilir.</p>
+  <p class="mut">Anahtar yalnızca bu telefonda saklanır ve Google'a istek yaparken kullanılır. Ücretsiz Gemini planında yazılanlar Google tarafından ürün geliştirmede kullanılabilir.</p>
   <button class="btn sec full" id="wipe">Her şeyi sıfırla</button>`);
   const keep=()=>{
-    const oldKey=S.eKey;
-    for(const f of["name","level","gKey","eKey","eVoice","gModel","voiceMode"])S[f]=$("#"+f).value.trim();
-    S.rate=Number($("#rate").value);S.big=$("#big").checked;
-    if(oldKey!==S.eKey){voiceList=[];ttsCache.clear()}
-    elevenOff=false;levelTab=null;document.documentElement.classList.toggle("big",S.big);save();
+    for(const f of["name","level","gKey","gModel"])S[f]=$("#"+f).value.trim();
+    S.voiceName=$("#vsel").value;S.rate=Number($("#rate").value);S.big=$("#big").checked;
+    levelTab=null;document.documentElement.classList.toggle("big",S.big);save();
   };
-  document.querySelectorAll("#app input,#app select").forEach(el=>{if(el.id!=="vsel")el.onchange=keep});
+  document.querySelectorAll("#app input,#app select").forEach(el=>el.onchange=keep);
   on("#testG",async b=>{keep();b.disabled=true;try{const r=await gemini("Antworte kurz.",[{role:"user",parts:[{text:"Sag Hallo."}]}],obj({reply:T}));toast("✅ Gemini çalışıyor: "+r.reply)}catch(e){toast(e.message,8000)}b.disabled=false});
   on("#testV",()=>{keep();speak("Hallo! Ich bin Lena. Schön, dich kennenzulernen.")});
-  on("#voices",async b=>{
-    keep();if(!S.eKey){toast("Önce ElevenLabs anahtarını girin.");return}
-    b.disabled=true;
-    try{
-      const v=await loadVoices();
-      if(!v.length)toast("Hesabınızda kadın sesi bulunamadı. ElevenLabs'te bir ses ekleyip kimliğini yapıştırın.",8000);
-      else{
-        $("#vbox").innerHTML=`<select id="vsel"><option value="">Ses seçin (${v.length})</option>${v.map(x=>`<option value="${esc(x.voice_id)}" ${x.voice_id===S.eVoice?"selected":""}>${esc(x.name)}</option>`).join("")}</select>`;
-        $("#vsel").onchange=e=>{$("#eVoice").value=e.target.value;keep();speak("Hallo! So klingt meine Stimme.")};
-      }
-    }catch(e){toast(e.message,8000)}
-    b.disabled=false;
-  });
   on("#wipe",()=>{if(confirm("Anahtarlar, puanlar ve kelimeler silinsin mi?")){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}});
 };
 
